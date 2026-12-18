@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/motion.css">
 <style>
-header.top{background:#E07A4B;border-bottom:4px solid #13294B}header.top .brand,header.top nav a{color:#13294B}header.top .brand{font-size:21px}header.top nav a{font-size:17px;text-decoration-color:#13294B;text-decoration-thickness:2px}header.top nav a:hover{text-decoration-line:underline}header.top :focus-visible{outline:3px solid #13294B;outline-offset:3px}body.night header.top .btn{border-color:#13294B;color:#13294B}header.top .mtog{min-height:40px;padding:0 14px;font-size:15px}body.night header.top .mtog[aria-pressed="true"]{background:#13294B;color:#FFE9C7}
+header.top{background:#E07A4B;border-bottom:4px solid #13294B}header.top .brand,header.top nav a{color:#13294B}header.top .brand{font-size:21px}header.top nav a{font-size:17px;text-decoration-color:#13294B;text-decoration-thickness:2px}header.top nav a:hover{text-decoration-line:underline}header.top :focus-visible{outline:3px solid #13294B;outline-offset:3px}body.night header.top .btn{border-color:#13294B;color:#13294B}header.top .tgls{display:flex;gap:8px;flex:none}header.top .mtog .sm{display:none}header.top .mtog .st{margin-left:.3em}header.top .mtog{min-height:40px;padding:0 14px;font-size:15px}body.night header.top .mtog[aria-pressed="true"]{background:#13294B;color:#FFE9C7}
 header.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;padding-block:12px}
 .brand{font:700 20px var(--sans);text-decoration:none;color:var(--ink);letter-spacing:-.01em}
 nav{display:flex;flex-wrap:wrap;gap:2px 22px}nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:16px;color:var(--ink);text-decoration-color:#F2B33D;text-underline-offset:5px}
@@ -27,7 +27,7 @@ header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 1
 header.top nav{grid-column:1/-1;grid-row:2;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px;margin-inline:-24px;padding-inline:24px}
 header.top nav::-webkit-scrollbar{display:none}
 header.top nav a{flex:none;white-space:nowrap;min-height:40px}
-header.top .mtog{min-height:36px;padding:0 10px;font-size:13px}
+header.top .mtog{min-height:36px;padding:0 12px;font-size:14px}header.top .mtog .st,header.top .mtog .lg{display:none}header.top .mtog .sm{display:inline}
 }
 .swipe{display:none}
 @media(max-width:600px){
@@ -63,7 +63,7 @@ header.top .mtog{min-height:36px;padding:0 10px;font-size:13px}
 </svg>
 <div class="xp" hidden aria-hidden="true"><span></span></div>
 <header class="top"><div class="wrap"><a class="brand" href="#">Abhinav Karir</a>
-<nav aria-label="Main"><a href="#work">Dashboards</a><a href="#scores">Experience</a><a href="#how">How I work</a><a href="#arcade">Arcade</a><a href="#achievements">Achievements</a><a href="resume.html">Resume</a></nav><button class="btn mtog" type="button" data-motion aria-pressed="true" hidden>Animations on</button></div></header>
+<nav aria-label="Main"><a href="#work">Dashboards</a><a href="#scores">Experience</a><a href="#how">How I work</a><a href="#arcade">Arcade</a><a href="#achievements">Achievements</a><a href="resume.html">Resume</a></nav><div class="tgls"><button class="btn mtog" type="button" data-sound aria-pressed="true" hidden>Sound on</button><button class="btn mtog" type="button" data-motion aria-pressed="true" hidden>Animations on</button></div></div></header>
 <main>
 <style>
 .hero{background:radial-gradient(ellipse 70% 60% at 75% 35%,#24407A 0,transparent 70%),radial-gradient(ellipse 50% 50% at 5% 95%,#1E4E5A 0,transparent 70%),#121F3D;padding-block:44px 76px}
@@ -341,8 +341,9 @@ footer .ai{margin-top:32px;padding-top:16px;border-top:2px solid rgba(19,41,75,.
   });
 }
 </script>
-<dialog class="zoom" aria-label="Enlarged dashboard"><div class="zhead"><p class="zcap"></p><form method="dialog"><button class="btn">Close</button></form></div><img alt="Enlarged dashboard screenshot"></dialog>
+<dialog class="zoom" aria-label="Enlarged dashboard"><div class="zhead"><p class="zcap"></p><form method="dialog"><button class="btn" data-nosfx>Close</button></form></div><img alt="Enlarged dashboard screenshot"></dialog>
 <script src="js/zoom.js"></script>
+<script src="js/sfx.js"></script>
 <script src="js/motion.js"></script>
 <script src="js/achievements.js"></script>
 <script src="js/fx.js"></script>

@@ -56,6 +56,7 @@ function run() {
   done = true;
   const r = outcome(picks);
   if (r.rescued) { try { localStorage.setItem("ach-echo", "1"); } catch {} }
+  window.sfx?.(r.rescued ? "unlock" : "bad");
   const missed = Object.keys(r.passed).filter((k) => !r.passed[k]).map((k) => METERS[k].toLowerCase());
   root.replaceChildren(el("div", { class: "result" },
     el("p", { class: "pix", style: "color:#F2B33D" }, "Day 90"),

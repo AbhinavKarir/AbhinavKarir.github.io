@@ -43,7 +43,7 @@ function drawBatch() {
 
   const opts = el("div", { class: "opts", role: "group", "aria-label": "Your answer" });
   for (const key of ANSWERS) {
-    const b = el("button", { type: "button", onclick: () => update(pick(state, key), "nextBtn") }, LABELS[key]);
+    const b = el("button", { type: "button", onclick: () => { window.sfx?.(key === truth ? "good" : "bad"); update(pick(state, key), "nextBtn"); } }, LABELS[key]);
     if (picked !== undefined) {
       b.disabled = true;
       if (key === truth) { b.classList.add("right"); b.prepend("\u2713 "); }
@@ -71,6 +71,7 @@ function drawBatch() {
 
 function drawEnd() {
   try { localStorage.setItem("ach-laptops", "1"); } catch {}
+  window.sfx?.("unlock");
   root.replaceChildren(el("div", { class: "end" },
     el("h2", { id: "endTitle", tabindex: "-1" }, resultLine(score(state))),
     el("p", { class: "pix", style: "color:#F2B33D" }, "Achievement unlocked: Auditor"),
