@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rescue Echo</title>
+<meta name="claude:search" content="A one-minute budgeting game from a business analyst portfolio. A failing payments app has 90 days and 50,000 dollars; the player picks which fixes to fund and watches three risk meters for failed payments, customer complaints and team burnout. Coral header, navy background.">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+.gh{background:#E07A4B;border-bottom:5px solid var(--navy)}
+.gh .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 20px;padding-block:14px}
+.gh h1{font:400 30px/1.15 "Bowlby One",sans-serif;color:#13294B}
+.gh a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#13294B}
+main{padding-block:32px 56px}
+.intro{font-size:19px;max-width:66ch}
+.goal{margin-top:8px;color:var(--soft);max-width:70ch}
+.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;margin-top:26px;align-items:start}
+.fixes{display:grid;gap:10px}
+.fix{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;text-align:left;width:100%;padding:14px 16px;background:var(--panel);color:var(--ink);border:3px solid var(--line);font:500 16px/1.4 var(--sans);cursor:pointer}
+.fix b{font-size:17px}.fix .cost{font:400 18px "Silkscreen",monospace;color:#F2B33D;align-self:center;grid-row:span 2}
+.fix .fx{color:var(--soft);font-size:15px}
+.fix[aria-pressed=true]{border-color:#5FD3C4;background:#173A4A}
+.fix[aria-pressed=true] b::before{content:"\2713  ";color:#5FD3C4}
+.fix:disabled{opacity:.45;cursor:not-allowed}
+.panel{position:sticky;top:16px;background:#071526;border:12px solid #2B3D66;border-radius:22px;padding:20px 22px}
+.panel h2{font:400 15px "Silkscreen",monospace;color:#F2B33D}
+.money{font:400 30px "Silkscreen",monospace;color:#fff;margin-top:6px}
+.bar{height:12px;background:#22355F;border-radius:6px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:#F2B33D}
+.meter{margin-top:18px}.meter .row{display:flex;justify-content:space-between;gap:10px}
+.meter .track{position:relative;height:16px;background:#22355F;border-radius:8px;margin-top:6px}
+.meter .fill{height:100%;border-radius:8px}
+.meter .line{position:absolute;top:-4px;bottom:-4px;left:40%;width:2px;background:#fff}
+.ok{color:#5FD3C4}.bad{color:#F0906A}
+.run{width:100%;margin-top:22px}
+.result h2{font:400 clamp(30px,5vw,46px)/1.1 "Bowlby One",sans-serif;margin-top:10px}
+.result p{font-size:18px;margin-top:14px;max-width:62ch}
+.result ul{margin:16px 0 0;padding-left:20px;font-size:17px}
+.result .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+@media(max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
+</style>
+</head>
+<body class="night">
+<header class="gh"><div class="wrap"><h1>Rescue Echo</h1><a href="../index.html#arcade">Back to the arcade</a></div></header>
+<main class="wrap"><div id="game"><noscript>This game needs JavaScript turned on.</noscript></div>
+<p class="note" style="margin-top:32px">A game version of my Project Echo work. The fixes, costs and meters are made up for the game.</p></main>
+<script type="module" src="../js/echo-game.js"></script>
+</body>
+</html>

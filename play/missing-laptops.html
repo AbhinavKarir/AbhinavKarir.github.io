@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missing Laptops</title>
+<meta name="claude:search" content="A one-minute browser game for a business analyst portfolio. The player checks eight batches of retired bank devices against vendor receipts and picks what is wrong with each, then sees a score. Teal header, white cards, navy text.">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+.gh{background:#2A9D90;border-bottom:5px solid var(--navy)}
+.gh .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 20px;padding-block:14px}
+.gh h1{font:400 30px/1.15 "Bowlby One",sans-serif;color:#13294B}
+.paper h2,.end h2{font-family:"Bowlby One",sans-serif;font-weight:400}
+.paper dl div{border-top-color:#33497A!important}
+.opts button{border-color:#9DC0F5}
+.gh a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#13294B}
+main{padding-block:36px 56px}
+.intro{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;align-items:baseline}
+.intro p:first-child{font-size:19px;max-width:62ch}
+.rule-line{margin:8px 0 24px;color:var(--soft);max-width:76ch}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.paper{background:var(--panel);border:3px solid var(--line);padding:18px 20px}
+.paper h2{font-size:23px;margin-bottom:10px}
+.paper dl{margin:0}.paper dl div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid #C9D4E2}
+.paper dt{color:var(--soft)}.paper dd{margin:0;font-weight:700;text-align:right}
+.stack{display:grid;gap:14px}
+.empty{border:3px dashed var(--soft);padding:56px 20px;text-align:center;color:var(--soft)}
+.ask{font:700 19px var(--sans);margin:28px 0 12px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{min-height:50px;padding:0 20px;font:700 17px var(--sans);border:3px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.opts button[disabled]{cursor:default}
+.opts button.right{background:#0E7C74;border-color:#0E7C74;color:#fff}
+.opts button.wrong{background:#B3261E;border-color:#B3261E;color:#fff}
+.fb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;background:var(--wash);padding:18px 20px;margin-top:20px}
+.fb p{flex:1 1 320px;max-width:64ch}
+.end h2{font-size:clamp(32px,5vw,48px);max-width:20ch;margin-top:20px}
+.end p{font-size:19px;margin-top:16px;max-width:58ch}
+.end .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+@media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body class="night">
+<header class="gh"><div class="wrap"><h1>Missing Laptops</h1><a href="../index.html#arcade">Back to the arcade</a></div></header>
+<main class="wrap">
+<div id="game"><noscript>This game needs JavaScript turned on.</noscript></div>
+<p class="note" style="margin-top:32px">Every bank, vendor and batch here is fictional.</p>
+</main>
+<script type="module" src="../js/game.js"></script>
+</body>
+</html>
