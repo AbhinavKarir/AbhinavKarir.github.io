@@ -12,10 +12,13 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip}
+html{overflow-x:clip}
 h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;margin:0}
 p{margin:0}
 a{color:var(--blue)}a:hover{color:var(--ink)}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--focus,var(--teal));outline-offset:3px}
+/* Focus ring follows the band behind it: amber on dark navy, navy on light surfaces */
+body.night{--focus:#F2B33D}.day,.feat,article,footer,header.top,dialog.zoom .zhead{--focus:#13294B}.ach .win.yours{--focus:#F2B33D}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;font:700 16px var(--sans);text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
 .btn.solid{background:var(--ink);color:var(--bg)}
@@ -32,3 +35,9 @@ body.night .btn{border-color:var(--ink);color:var(--ink)}
 body.night .btn.coin{color:#13294B;border-color:#F2B33D}
 body.night .btn.solid{background:#F2B33D;border-color:#F2B33D;color:#13294B}
 body.night .btn.solid:hover{background:#FFD27A;border-color:#FFD27A;color:#13294B}
+
+/* Disabled controls read as unavailable */
+.btn:disabled,.btn[aria-disabled=true]{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* Printing never hides the lists that reveal on scroll */
+@media print{.anim .ach li,.anim .board li{opacity:1!important;transform:none!important}}
