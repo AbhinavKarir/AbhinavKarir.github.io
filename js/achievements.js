@@ -15,6 +15,7 @@
     toast.querySelector(".badge").innerHTML = li.querySelector(".got-ic").innerHTML;
     toast.querySelector("b").textContent = li.dataset.name;
     toast.hidden = false;
+    window.sfx?.("unlock");
     toast.classList.remove("pop"); void toast.offsetWidth; toast.classList.add("pop");
     setTimeout(() => { toast.hidden = true; showing = false; next(); }, 4500);
   };

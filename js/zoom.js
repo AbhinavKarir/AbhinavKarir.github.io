@@ -10,9 +10,11 @@
         img.alt = link.querySelector("img").alt;
         cap.textContent = link.closest(".feat, article")?.querySelector("h3")?.textContent || "";
         box.showModal();
+        window.sfx?.("open");
       });
     }
     // Clicking the dark area around the picture closes it, like Esc and the Close button.
     box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
+    box.addEventListener("close", () => window.sfx?.("close"));
   }
 }

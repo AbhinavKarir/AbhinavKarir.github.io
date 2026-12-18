@@ -113,7 +113,8 @@
         setTimeout(() => c.remove(), 3600);
       }
     }
-    window.unlockAchievement?.("cheat");
+    window.sfx?.("coins");
+    setTimeout(() => window.unlockAchievement?.("cheat"), 800);
   };
   addEventListener("keydown", (e) => {
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;

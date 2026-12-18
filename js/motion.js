@@ -109,7 +109,7 @@
   const apply = (firstTime) => {
     root.classList.toggle("anim", on);
     if (xp) xp.hidden = !on;
-    if (switchBtn) { switchBtn.setAttribute("aria-pressed", String(on)); switchBtn.textContent = on ? "Animations on" : "Animations off"; }
+    if (switchBtn) { switchBtn.setAttribute("aria-pressed", String(on)); switchBtn.innerHTML = `<span class="lg">Animations</span><span class="sm">Motion</span><span class="st"> ${on ? "on" : "off"}</span>`; }
     if (on) {
       // Switched on mid-page: anything already scrolled past shows in its finished state.
       if (!firstTime) document.querySelectorAll(ONCE).forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in"); });
