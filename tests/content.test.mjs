@@ -56,3 +56,13 @@ test("every internal link works", () => {
 test("the site credits AI help", () => {
   assert.match(pages.find((p) => p.name === "index.html").html, /AI tools helped/);
 });
+
+test("the 100/100 is always credited to the proposal, not the final paper", () => {
+  for (const p of pages) for (const m of text(p.html).matchAll(/100\/100/g)) {
+    const near = text(p.html).slice(Math.max(0, m.index - 60), m.index + 60);
+    assert.match(near, /proposal/i, p.name);
+  }
+});
+test("the trailer never plays on its own", () => {
+  for (const p of pages) assert.ok(!/<video[^>]*autoplay/i.test(p.html), p.name);
+});
