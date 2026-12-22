@@ -15,26 +15,26 @@
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/motion.css">
 <style>
-header.top{background:#E07A4B;border-bottom:4px solid #13294B}header.top .brand,header.top nav a{color:#13294B}header.top .brand{font-size:21px}header.top nav a{font-size:17px;text-decoration-color:#13294B;text-decoration-thickness:2px}header.top nav a:hover{text-decoration-line:underline}header.top :focus-visible{outline:3px solid #13294B;outline-offset:3px}body.night header.top .btn{border-color:#13294B;color:#13294B}header.top .tgls{display:flex;gap:8px;flex:none}header.top .mtog .sm{display:none}header.top .mtog .st{margin-left:.3em}header.top .mtog{min-height:40px;padding:0 14px;font-size:15px}body.night header.top .mtog[aria-pressed="true"]{background:#13294B;color:#FFE9C7}
+header.top{background:#E07A4B;border-bottom:4px solid #13294B}header.top .brand,header.top nav a{color:#13294B}header.top .brand{font-size:20px}header.top nav a{font-size:18px;text-decoration-color:#13294B;text-decoration-thickness:2px}header.top nav a:hover{text-decoration-line:underline}header.top :focus-visible{outline:3px solid #13294B;outline-offset:3px}body.night header.top .btn{border-color:#13294B;color:#13294B}header.top .tgls{display:flex;gap:8px;flex:none}header.top .mtog .sm{display:none}header.top .mtog .st{margin-left:.3em}header.top .mtog{min-height:40px;padding:0 14px;font-size:16px}body.night header.top .mtog[aria-pressed="true"]{background:#13294B;color:#FFE9C7}
 header.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;padding-block:12px}
-.brand{font:700 20px var(--sans);text-decoration:none;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}h1,h2,h3{text-wrap:balance}p,dd,li{text-wrap:pretty}@media (max-width:380px){header.top .brand{font-size:17px}header.top .mtog{padding:0 8px;font-size:14px}header.top .tgls{gap:6px}}
+.brand{font:700 20px var(--sans);text-decoration:none;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}h1,h2,h3{text-wrap:balance}p,dd,li{text-wrap:pretty}@media (max-width:380px){header.top .brand{font-size:18px}header.top .mtog{padding:0 8px;font-size:16px}header.top .tgls{gap:6px}}
 nav{display:flex;flex-wrap:wrap;gap:2px 22px}nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:16px;color:var(--ink);text-decoration-color:#F2B33D;text-underline-offset:5px}
 .day{background:#F6F8FC;color:#13294B;--ink:#13294B;--soft:#4F627A}
 .day .btn{border-color:#13294B;color:#13294B}.day a{color:#2F5FA8}
-.pix-l{font:400 15px "Silkscreen",monospace;color:#F2B33D}
+.pix-l{font:400 16px "Silkscreen",monospace;color:#F2B33D}
 @media(max-width:700px){
 header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding-block:10px 4px}
 header.top nav{grid-column:1/-1;grid-row:2;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px;margin-inline:-24px;padding-inline:24px}
 header.top nav::-webkit-scrollbar{display:none}
 header.top nav a{flex:none;white-space:nowrap;min-height:40px}
-header.top .mtog{min-height:36px;padding:0 12px;font-size:14px}header.top .mtog .st,header.top .mtog .lg{display:none}header.top .mtog .sm{display:inline}
+header.top .mtog{min-height:36px;padding:0 12px;font-size:16px}header.top .mtog .st,header.top .mtog .lg{display:none}header.top .mtog .sm{display:inline}
 }
 .swipe{display:none}
 @media(max-width:600px){
 .arcade .cabs,.how .levels{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-24px;padding:0 24px 8px;scroll-padding-inline:24px;scrollbar-width:thin}
 .arcade .cab,.how .levels li{scroll-snap-align:start}
-.swipe{display:block;margin-top:10px;font:400 14px "Silkscreen",monospace;color:#F2B33D}
-.hero .mono{width:60px;height:60px;font-size:24px}.hero .who{gap:14px}.hero .who h2{font-size:22px}
+.swipe{display:block;margin-top:10px;font:400 16px "Silkscreen",monospace;color:#F2B33D}
+.hero .mono{width:60px;height:60px;font-size:24px}.hero .who{gap:14px}.hero .who h2{font-size:24px}
 .hero .card dl{grid-template-columns:minmax(0,1fr);gap:2px}.hero .card dd{margin-bottom:10px}
 }
 </style>
@@ -72,18 +72,18 @@ header.top .mtog{min-height:36px;padding:0 12px;font-size:14px}header.top .mtog 
 .marquee::before{content:"";position:absolute;inset:-4px;padding:9px;border-radius:12px;background:radial-gradient(circle,#FFF1C2 0 3px,transparent 3.6px) 0 0/18px 18px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:chase .5s steps(2) 6}
 @keyframes chase{50%{background-position:9px 0}}
 .marquee span{font:400 clamp(18px,2.4vw,24px)/1 "Bowlby One",sans-serif;color:#13294B}
-.hero h1{font:700 clamp(38px,5vw,60px)/1.04 var(--sans);letter-spacing:-.025em;margin-top:28px}
-.hero .lead{font-size:19px;margin-top:20px;max-width:52ch;color:#DCE5F1}
+.hero h1{font:700 clamp(44px,5vw,60px)/1.04 var(--sans);letter-spacing:-.025em;margin-top:28px}
+.hero .lead{font-size:20px;margin-top:20px;max-width:52ch;color:#DCE5F1}
 .want{margin-top:22px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
 .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}.ctas .also{display:flex;flex-wrap:wrap;gap:4px 20px;flex-basis:100%}.ctas .textlink{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);font-weight:600;text-underline-offset:4px}.ctas .textlink:hover{color:var(--ink)}
 .crt{background:#071526 repeating-linear-gradient(rgba(255,255,255,.035) 0 1px,transparent 1px 4px);border:16px solid #2B3D66;border-radius:26px;box-shadow:inset 0 0 50px rgba(95,211,196,.28),0 0 0 4px #0B1630,0 20px 60px rgba(0,0,0,.35);color:#D6FBF5}
 .card{padding:22px 24px 26px}
 .card .bar{display:flex;justify-content:space-between;color:#F2B33D;font-size:16px}
 .who{display:flex;gap:18px;align-items:center;margin-top:16px}
-.mono{flex:none;width:84px;height:84px;display:grid;place-items:center;background:#2A9D90;color:#071526;font:32px "Bowlby One",sans-serif;border-radius:6px}
-.who h2{font:700 26px/1.1 var(--sans);color:#F4F7FB}.who p{color:#9FE7DD;margin-top:4px}
+.mono{flex:none;width:84px;height:84px;display:grid;place-items:center;background:#2A9D90;color:#071526;font:34px "Bowlby One",sans-serif;border-radius:6px}
+.who h2{font:700 28px/1.1 var(--sans);color:#F4F7FB}.who p{color:#9FE7DD;margin-top:4px}
 .card dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px 18px;margin:20px 0 0}
-.card dt{color:#5FD3C4;font-family:"Silkscreen",monospace;font-size:15px;padding-top:2px}.card dd{margin:0;color:#E6F7F4}
+.card dt{color:#5FD3C4;font-family:"Silkscreen",monospace;font-size:16px;padding-top:2px}.card dd{margin:0;color:#E6F7F4}
 .card dt.sp{color:#F2B33D}
 .mono.photo{display:block;object-fit:cover;width:96px;height:96px;padding:0;border:3px solid #5FD3C4;border-radius:10px;box-shadow:0 0 0 3px #0B1630,0 0 22px rgba(95,211,196,.35)}
 @media(max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
@@ -108,28 +108,30 @@ header.top .mtog{min-height:36px;padding:0 12px;font-size:14px}header.top .mtog 
 
 <style>
 .work{padding-block:76px}
-.work h2{font:700 clamp(30px,3.8vw,44px)/1.1 var(--sans);letter-spacing:-.02em}
-.work .intro{font-size:19px;margin-top:12px;max-width:62ch;color:#33475F}
+.work h2{font:700 clamp(28px,3.8vw,44px)/1.1 var(--sans);letter-spacing:-.02em}
+.work .intro{font-size:20px;margin-top:12px;max-width:62ch;color:#33475F}
 .feat{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:36px;background:#fff;border:1px solid #C9D4E2;border-radius:18px;padding:28px;box-shadow:0 14px 40px rgba(19,41,75,.08)}
 .shot{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #C9D4E2}
-.tag{display:inline-block;font:400 15px "Silkscreen",monospace;color:#0E7C74}
+.tag{display:inline-block;font:400 16px "Silkscreen",monospace;color:#0E7C74}
 .feat h3,.pair h3{font:700 28px/1.15 var(--sans);letter-spacing:-.015em;margin-top:6px}
 .qq{margin-top:10px;font-size:18px}
 .readouts{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .readouts b{display:block;font:400 34px/1 "Silkscreen",monospace;color:#0E7C74}
-.readouts span{font-size:14px;color:#4F627A}
+.readouts span{font-size:16px;color:#4F627A}
 .feat .ctas{margin-top:22px}
-.small{font-size:14px;color:var(--soft);margin-top:10px}
+.small{font-size:16px;color:var(--soft);margin-top:10px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
 .pair article{background:#fff;border:1px solid #C9D4E2;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 40px rgba(19,41,75,.06)}
-.pair h3{font-size:23px;margin:0}
+.pair h3{font-size:24px;margin:0}
 .ans{border-left:4px solid #C4501B;padding-left:12px}
 .chart{width:100%;height:auto;background:#F6F8FC;border-radius:8px;border:1px solid #C9D4E2}
 .chart .ct{font:700 14px var(--sans);fill:#13294B}.chart .cv{font:700 13px var(--sans);fill:#13294B}.chart .cl{font:500 12px var(--sans);fill:#4F627A}.chart .ax{stroke:#8A9BB4;stroke-width:1.5}
 @media(max-width:900px){.feat,.pair{grid-template-columns:minmax(0,1fr)}}
-.shotlink{position:relative;display:block;cursor:zoom-in}.shotlink::after{content:"Enlarge";position:absolute;right:10px;bottom:10px;font:700 13px var(--sans);background:#13294B;color:#fff;padding:5px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.shotlink:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}dialog.zoom{width:min(96vw,1500px);max-height:94vh;padding:14px;border:0;border-radius:14px;background:#0E1A33;color:#F4F7FB}dialog.zoom::backdrop{background:rgba(7,21,38,.88)}.zhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.zcap{font:700 18px var(--sans)}dialog.zoom img{display:block;width:100%;height:auto;max-height:calc(94vh - 100px);object-fit:contain;border-radius:8px;background:#fff}
-dialog.film{width:min(94vw,1200px)}dialog.film video{display:block;width:100%;height:auto;max-height:calc(94vh - 130px);background:#071526;border-radius:8px}.filmnote{margin-top:10px;font-size:15px;color:#DCE5F1}
+.shotlink{position:relative;display:block;cursor:zoom-in}.shotlink::after{content:"Enlarge";position:absolute;right:10px;bottom:10px;font:700 16px var(--sans);background:#13294B;color:#fff;padding:5px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.shotlink:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}dialog.zoom{width:min(96vw,1500px);max-height:94vh;padding:14px;border:0;border-radius:14px;background:#0E1A33;color:#F4F7FB}dialog.zoom::backdrop{background:rgba(7,21,38,.88)}.zhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.zcap{font:700 18px var(--sans)}dialog.zoom img{display:block;width:100%;height:auto;max-height:calc(94vh - 100px);object-fit:contain;border-radius:8px;background:#fff}
+dialog.film{width:min(94vw,1200px)}dialog.film video{display:block;width:100%;height:auto;max-height:calc(94vh - 130px);background:#071526;border-radius:8px}.filmnote{margin-top:10px;font-size:16px;color:#DCE5F1}
+@media(max-width:360px){.hero .who h2{font-size:20px}}
 .feat.rock,.feat.quest{margin-top:24px}.feat .ans{margin-top:12px}.feat.rock .qq{font-weight:700}
+.chips.top{margin-top:12px}.more{margin-top:16px}.more>summary{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:2px solid #13294B;color:#13294B;font-weight:700;font-size:16px;cursor:pointer;list-style:none}.more>summary::-webkit-details-marker{display:none}.more>summary::after{content:"+";margin-left:10px}.more[open]>summary::after{content:"\2212"}.more>summary:focus-visible,.how-i summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .how-i summary{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#2F5FA8;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.how-i[open] p{margin-top:4px}
 @media(max-width:480px){.readouts{grid-template-columns:minmax(0,1fr)}.feat{padding:18px}}
 </style>
@@ -187,28 +189,28 @@ dialog.film{width:min(94vw,1200px)}dialog.film video{display:block;width:100%;he
 .scores{padding-block:76px}
 #scores{background:#EDF2F9;border-top:1px solid #D5DFEC}
 .scores .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:40px;align-items:start}
-.scores h2{font:700 clamp(30px,3.8vw,44px)/1.1 var(--sans);letter-spacing:-.02em}
+.scores h2{font:700 clamp(28px,3.8vw,44px)/1.1 var(--sans);letter-spacing:-.02em}
 .scores .side p{margin-top:14px;color:#33475F;max-width:38ch}
 .board{padding:12px 26px}
 .board ol{list-style:none;margin:0;padding:0}
 .board li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:18px;align-items:center;padding:16px 0;border-bottom:1px dashed rgba(214,251,245,.22)}
 .board li:last-child{border:0}
 .pts{font-size:34px;color:#F2B33D;line-height:1}
-.what{font-size:17px;color:#F4F7FB}.where{font-size:14px;color:#9FE7DD;margin-top:2px}
-.kit-h{font:700 22px var(--sans);margin-top:40px}
+.what{font-size:18px;color:#F4F7FB}.where{font-size:16px;color:#9FE7DD;margin-top:2px}
+.kit-h{font:700 24px var(--sans);margin-top:40px}
 .kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:12px}
 .kit h4{font:700 16px var(--sans);color:#0E7C74}
 .chips{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.chips li{font-size:14px;line-height:1.3;background:#fff;border:1px solid #C9D4E2;border-radius:999px;padding:5px 11px;color:#13294B}
+.chips li{font-size:16px;line-height:1.3;background:#fff;border:1px solid #C9D4E2;border-radius:999px;padding:5px 11px;color:#13294B}
 @media(max-width:1000px){.kit{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.kit{grid-template-columns:minmax(0,1fr)}}
 .achs{padding-block:72px}
 .ach ul{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .ach .win{position:relative;overflow:hidden;display:flex;gap:14px;align-items:center;background:#13294B;color:#F4F7FB;border-radius:14px;padding:14px 16px;border:2px solid #22355F}
 .ach .badge{flex:none;position:relative;display:grid;place-items:center;width:54px;height:54px;border-radius:12px;background:#F2B33D;color:#13294B;box-shadow:inset 0 -5px 0 #C98A1A,0 0 0 3px #FFD27A}
 .ach .wt{display:flex;flex-direction:column;gap:2px;min-width:0}
-.ach .nm{font:400 13px "Silkscreen",monospace;color:#9FE7DD;letter-spacing:.02em}
-.ach .win b{font:400 22px/1.1 "Bowlby One",sans-serif;color:#F2B33D}
-.ach .ds{font-size:14px;color:#DCE5F1}
+.ach .nm{font:400 16px "Silkscreen",monospace;color:#9FE7DD;letter-spacing:.02em}
+.ach .win b{font:400 24px/1.1 "Bowlby One",sans-serif;color:#F2B33D}
+.ach .ds{font-size:16px;color:#DCE5F1}
 .ach .ds a{color:#FFD27A;font-weight:700;display:inline-block;background:none;border:0;padding:4px 6px;margin:-4px -6px;min-height:0}
 .ach .yh{font:700 20px var(--sans);margin-top:30px}
 .ach .yours{border-style:dashed;border-color:#4F627A;background:#1B2B52}
@@ -223,13 +225,13 @@ dialog.film{width:min(94vw,1200px)}dialog.film video{display:block;width:100%;he
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;display:flex;gap:14px;align-items:center;background:#13294B;color:#F4F7FB;border:3px solid #F2B33D;border-radius:16px;padding:12px 20px 12px 12px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
 .toast[hidden]{display:none}
 .toast .badge{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:#5FD3C4;color:#13294B}
-.toast .nm{display:block;font:400 13px "Silkscreen",monospace;color:#F2B33D}.toast b{font:400 20px "Bowlby One",sans-serif}
+.toast .nm{display:block;font:400 16px "Silkscreen",monospace;color:#F2B33D}.toast b{font:400 20px "Bowlby One",sans-serif}
 .ach li{display:flex}.ach a{flex:1;display:flex;gap:12px;align-items:center;min-height:64px;background:#fff;border:1px solid #C9D4E2;border-radius:12px;padding:12px 14px;text-decoration:none;color:#13294B}
 .ach a:hover{border-color:#F2B33D}
 .ach .star{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#F2B33D;color:#13294B;font-size:20px}
-.ach b{display:block;font-size:15.5px;line-height:1.3}.ach a span span{font-size:13.5px;color:#4F627A}
+.ach b{display:block;font-size:16px;line-height:1.3}.ach a span span{font-size:16px;color:#4F627A}
 @media(max-width:900px){.ach ul{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.ach ul{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:860px){.scores .grid{grid-template-columns:minmax(0,1fr)}.board li{grid-template-columns:5.5rem minmax(0,1fr)}.pts{font-size:26px}}
+@media(max-width:860px){.scores .grid{grid-template-columns:minmax(0,1fr)}.board li{grid-template-columns:5.5rem minmax(0,1fr)}.pts{font-size:28px}}
 @media(max-width:600px){.board{padding:8px 18px}.board li{grid-template-columns:minmax(0,1fr);gap:8px}.pts{font-size:34px}}
 </style>
 <section class="day" id="scores"><div class="wrap scores"><div class="grid">
@@ -238,23 +240,24 @@ dialog.film{width:min(94vw,1200px)}dialog.film video{display:block;width:100%;he
 </div>
 <div class="crt board"><ol><li><span class="pts pix">25%</span><div><p class="what">rise in student enrolment that my market research contributed to</p><p class="where">UPI Study, Junior Business Analyst Intern, 2026</p></div></li><li><span class="pts pix">$3M+</span><div><p class="what">saved by students through a course roll-out I helped plan</p><p class="where">UPI Study, Junior Business Analyst Intern, 2026</p></div></li><li><span class="pts pix">20%</span><div><p class="what">less manual reporting time after the process fixes I recommended</p><p class="where">Herb Immortal, Junior Business Analyst Intern, 2025</p></div></li><li><span class="pts pix">AI</span><div><p class="what">marketplace, MyHerbalShop.ai: I gathered the founders’ requirements and wrote them up</p><p class="where">Herb Immortal, Junior Business Analyst Intern, 2025</p></div></li></ol></div>
 </div>
-<h3 class="kit-h">Toolkit</h3><div class="kit"><div class="kitg"><h4>Business analysis</h4><ul class="chips"><li>Requirements gathering</li><li>User stories and acceptance criteria</li><li>Process mapping (BPMN, Visio)</li><li>Gap and impact analysis</li><li>Business cases</li><li>Market research</li></ul></div><div class="kitg"><h4>Data</h4><ul class="chips"><li>SQL</li><li>Python (pandas)</li><li>Excel</li><li>Data validation and reconciliation</li><li>Data mapping</li><li>Data dictionaries</li><li>KPI dashboards</li><li>Microsoft Access</li></ul></div><div class="kitg"><h4>Delivery</h4><ul class="chips"><li>Agile and Scrum</li><li>Backlog management</li><li>JIRA</li><li>Confluence</li><li>Smartsheet</li><li>User acceptance testing</li><li>Test cases</li><li>Defect tracking</li><li>SOPs</li><li>Risk registers</li></ul></div><div class="kitg"><h4>People</h4><ul class="chips"><li>Facilitating workshops</li><li>Stakeholder communication</li><li>Executive summaries</li><li>Presentations</li></ul></div></div>
+<h3 class="kit-h">Toolkit</h3><ul class="chips top"><li>Requirements gathering</li><li>User stories and acceptance criteria</li><li>Process mapping (BPMN, Visio)</li><li>SQL</li><li>Python (pandas)</li><li>Excel</li><li>Agile and Scrum</li><li>JIRA</li></ul>
+<details class="more"><summary>Show all 28 skills</summary><div class="kit"><div class="kitg"><h4>Business analysis</h4><ul class="chips"><li>Requirements gathering</li><li>User stories and acceptance criteria</li><li>Process mapping (BPMN, Visio)</li><li>Gap and impact analysis</li><li>Business cases</li><li>Market research</li></ul></div><div class="kitg"><h4>Data</h4><ul class="chips"><li>SQL</li><li>Python (pandas)</li><li>Excel</li><li>Data validation and reconciliation</li><li>Data mapping</li><li>Data dictionaries</li><li>KPI dashboards</li><li>Microsoft Access</li></ul></div><div class="kitg"><h4>Delivery</h4><ul class="chips"><li>Agile and Scrum</li><li>Backlog management</li><li>JIRA</li><li>Confluence</li><li>Smartsheet</li><li>User acceptance testing</li><li>Test cases</li><li>Defect tracking</li><li>SOPs</li><li>Risk registers</li></ul></div><div class="kitg"><h4>People</h4><ul class="chips"><li>Facilitating workshops</li><li>Stakeholder communication</li><li>Executive summaries</li><li>Presentations</li></ul></div></div></details>
 </div></section>
 
 
 <style>
 .how{background:#0E1A33;padding-block:76px;border-top:6px solid #13294B}
-.how h2{font:700 clamp(30px,3.8vw,44px)/1.1 var(--sans);letter-spacing:-.02em}
-.how .intro{font-size:19px;margin-top:12px;max-width:62ch;color:#DCE5F1}
+.how h2{font:700 clamp(28px,3.8vw,44px)/1.1 var(--sans);letter-spacing:-.02em}
+.how .intro{font-size:20px;margin-top:12px;max-width:62ch;color:#DCE5F1}
 .levels{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:l}
 .levels li{background:#1B2B52;border-radius:14px;padding:20px 18px;display:flex;flex-direction:column;gap:10px;border-top:6px solid #5FD3C4}
 .levels li:nth-child(2){border-color:#9DC0F5}.levels li:nth-child(3){border-color:#F2B33D}.levels li:nth-child(4){border-color:#E07A4B}.levels li:nth-child(5){border-color:#C9A0F0}
-.lvl{font-size:14px;color:#F2B33D}
-.levels h3{font:700 19px/1.2 var(--sans)}
-.levels p{color:#DCE5F1;font-size:15.5px}
-.levels blockquote{margin:0;padding:12px 14px;background:#071526;border-radius:8px;color:#D6FBF5;font-size:15px;line-height:1.5;flex:1}
-.levels a{color:#9DC0F5;font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
-.how .note2{margin-top:18px;font-size:14px;color:var(--soft)}
+.lvl{font-size:16px;color:#F2B33D}
+.levels h3{font:700 20px/1.2 var(--sans)}
+.levels p{color:#DCE5F1;font-size:16px}
+.levels blockquote{margin:0;padding:12px 14px;background:#071526;border-radius:8px;color:#D6FBF5;font-size:16px;line-height:1.5;flex:1}
+.levels a{color:#9DC0F5;font-weight:700;font-size:16px;min-height:44px;display:inline-flex;align-items:center}
+.how .note2{margin-top:18px;font-size:16px;color:var(--soft)}
 @media(max-width:1100px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.levels{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -271,14 +274,14 @@ dialog.film{width:min(94vw,1200px)}dialog.film video{display:block;width:100%;he
 <style>
 .arcade{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke-width='4' stroke-linecap='round' opacity='.22'%3E%3Cpath d='M10 20 q10 -12 20 0 t20 0' stroke='%235FD3C4'/%3E%3Cpath d='M70 80 l14 -16 l14 16 z' stroke='%23F2B33D'/%3E%3Ccircle cx='90' cy='22' r='7' stroke='%23E07A4B'/%3E%3Cpath d='M20 90 l16 0 M28 82 l0 16' stroke='%239DC0F5'/%3E%3C/g%3E%3C/svg%3E") #152447;padding-block:76px 84px}
 .arcade .head{background:#121F3D;display:inline-block;padding:16px 22px;border-radius:12px}
-.arcade h2{font:400 clamp(28px,3.6vw,42px)/1.1 "Bowlby One",sans-serif}
+.arcade h2{font:400 clamp(28px,3.6vw,44px)/1.1 "Bowlby One",sans-serif}
 .arcade .sub{font-size:18px;margin-top:8px;max-width:58ch;color:#DCE5F1}
 .cabs{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .cab{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;background:#121F3DE6;border-radius:16px;padding:22px 16px 20px}
 .cab svg{width:100%;max-width:190px;height:auto;filter:drop-shadow(0 0 24px var(--glow))}
 .cab:hover svg{filter:drop-shadow(0 0 38px var(--glow))}
-.cab h3{font:400 22px/1.15 "Bowlby One",sans-serif;margin-top:6px}
-.cab p{color:#DCE5F1}.cab .credit{font-size:14px;color:#B9C7DC}
+.cab h3{font:400 24px/1.15 "Bowlby One",sans-serif;margin-top:6px}
+.cab p{color:#DCE5F1}.cab .credit{font-size:16px;color:#B9C7DC}
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:auto;padding-top:8px}.acts .btn{padding:0 16px}
 .acts .btn[aria-expanded=true]{background:#F4F7FB;border-color:#F4F7FB;color:#13294B}
 .readpanel{margin-top:22px;background:#F4F7FB;color:#13294B;border-radius:14px;padding:24px 28px;max-width:860px}
@@ -315,12 +318,13 @@ dialog.film{width:min(94vw,1200px)}dialog.film video{display:block;width:100%;he
 
 <section class="day achs" id="achievements"><div class="wrap">
 <span class="tag">Achievements unlocked</span>
-<h2 style="font:700 clamp(28px,3.4vw,38px)/1.1 var(--sans);letter-spacing:-.02em;margin-top:6px">Wins and certificates</h2>
+<h2 style="font:700 clamp(28px,3.4vw,44px)/1.1 var(--sans);letter-spacing:-.02em;margin-top:6px">Wins and certificates</h2>
 <div class="ach"><ul class="wins"><li class="win"><span class="badge"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg></span><span class="wt"><span class="nm">Perfect Score</span><b>100/100</b><span class="ds">Research proposal on Sidewalk Toronto’s data trust</span></span></li><li class="win"><span class="badge"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 4L1 9l11 5 9-4.1V16h2V9z"/><path d="M6 13.2V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.8l-6 2.7z"/></svg></span><span class="wt"><span class="nm">Level Cleared</span><b>3.5 GPA</b><span class="ds">Bachelor of Business Administration, Project Management</span></span></li><li class="win"><span class="badge"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M3 10h18v10H3z"/><path d="M3 4.5l16.5-2.3.6 4.5L3.6 9z" opacity=".75"/></svg></span><span class="wt"><span class="nm">Studio Insider</span><b>88/100</b><span class="ds">Organizational profile of Rockstar Games</span></span></li><li class="win"><span class="badge"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M10 3a7 7 0 015.6 11.2l5.6 5.6-1.4 1.4-5.6-5.6A7 7 0 1110 3zm0 2.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9z"/></svg></span><span class="wt"><span class="nm">Zero Escapes</span><b>29 of 29</b><span class="ds">Planted data problems caught by my Dollars &amp; Devices rules</span></span></li><li class="win"><span class="badge"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5zm-1 13.4l5.7-5.7-1.4-1.4-4.3 4.3-2.3-2.3-1.4 1.4z"/></svg></span><span class="wt"><span class="nm">Test Pilot</span><b>55 tests</b><span class="ds">Automated checks guarding every Dollars &amp; Devices rule</span></span></li><li class="win"><span class="badge"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M3 4h18v16H3zm2 2v2h2V6zm0 5v2h2v-2zm0 5v2h2v-2zm12-10v2h2V6zm0 5v2h2v-2zm0 5v2h2v-2zM9 7v10h6V7z"/></svg></span><span class="wt"><span class="nm">Director’s Cut</span><b>3 minutes</b><span class="ds">Project Echo documentary, made with AI video and voice tools</span></span></li></ul>
 <h3 class="yh">Your turn</h3><p class="small">Three achievements you can unlock by playing. They’re saved in this browser only.</p>
 <ul class="wins"><li class="win yours" data-ach="laptops" data-name="Auditor"><span class="badge"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M7 10V7a5 5 0 0110 0v3h2v12H5V10zm2 0h6V7a3 3 0 00-6 0z"/></svg><span class="got-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M11 6h2v9h-2z"/><circle cx="12" cy="5" r="3.5"/><path d="M4 16h16l1 5H3z"/></svg></span></span><span class="wt"><span class="nm">Auditor</span><b class="state">Locked</b><span class="ds">Finish Missing Laptops. <a href="play/missing-laptops.html">Play</a></span></span></li><li class="win yours" data-ach="echo" data-name="Rescuer"><span class="badge"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M7 10V7a5 5 0 0110 0v3h2v12H5V10zm2 0h6V7a3 3 0 00-6 0z"/></svg><span class="got-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M7 2h10a2 2 0 012 2v16a2 2 0 01-2 2H7a2 2 0 01-2-2V4a2 2 0 012-2zm4 13.6l5-5-1.4-1.4-3.6 3.6-1.8-1.8L7.8 12.4z"/></svg></span></span><span class="wt"><span class="nm">Rescuer</span><b class="state">Locked</b><span class="ds">Rescue Echo with every meter at 40 or less. <a href="play/rescue-echo.html">Play</a></span></span></li><li class="win yours" data-ach="cheat" data-name="Cheat Code"><span class="badge"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M7 10V7a5 5 0 0110 0v3h2v12H5V10zm2 0h6V7a3 3 0 00-6 0z"/></svg><span class="got-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 110 18 9 9 0 010-18zm0 3a6 6 0 100 12 6 6 0 000-12z"/><path d="M11 8.5h2v7h-2z"/></svg></span></span><span class="wt"><span class="nm">Cheat Code</span><b class="state">Locked</b><span class="ds">Find the secret on this page. Arcade fans know the code; on a phone, tap the Abhinav’s Arcade sign five times.</span></span></li></ul>
 <h3 class="yh">Certificates</h3>
-<ul><li><a href="files/certificates/business-analysis-foundations.pdf"><span class="star" aria-hidden="true">&#9733;</span><span><b>Business Analysis Foundations</b><span>May 2025</span></span></a></li><li><a href="files/certificates/business-process-modeling.pdf"><span class="star" aria-hidden="true">&#9733;</span><span><b>Business Process Modeling</b><span>June 2025</span></span></a></li><li><a href="files/certificates/requirements-elicitation.pdf"><span class="star" aria-hidden="true">&#9733;</span><span><b>Requirements Elicitation: Stakeholder Conversations</b><span>June 2025</span></span></a></li><li><a href="files/certificates/agile-requirements-foundations.pdf"><span class="star" aria-hidden="true">&#9733;</span><span><b>Agile Requirements Foundations</b><span>June 2025</span></span></a></li><li><a href="files/certificates/ba-and-pm-collaboration.pdf"><span class="star" aria-hidden="true">&#9733;</span><span><b>Business Analyst and Project Manager Collaboration</b><span>June 2025</span></span></a></li><li><a href="files/certificates/career-essentials-business-analysis.pdf"><span class="star" aria-hidden="true">&#9733;</span><span><b>Career Essentials in Business Analysis, by Microsoft and LinkedIn</b><span>July 2025, 12-hour learning path</span></span></a></li></ul></div>
+<ul><li><a href="files/certificates/career-essentials-business-analysis.pdf"><span class="star" aria-hidden="true">&#9733;</span><span><b>Career Essentials in Business Analysis, by Microsoft and LinkedIn</b><span>July 2025, 12-hour learning path</span></span></a></li><li><a href="files/certificates/business-analysis-foundations.pdf"><span class="star" aria-hidden="true">&#9733;</span><span><b>Business Analysis Foundations</b><span>May 2025</span></span></a></li><li><a href="files/certificates/business-process-modeling.pdf"><span class="star" aria-hidden="true">&#9733;</span><span><b>Business Process Modeling</b><span>June 2025</span></span></a></li></ul>
+<details class="more"><summary>Show 3 more certificates</summary><ul><li><a href="files/certificates/requirements-elicitation.pdf"><span class="star" aria-hidden="true">&#9733;</span><span><b>Requirements Elicitation: Stakeholder Conversations</b><span>June 2025</span></span></a></li><li><a href="files/certificates/agile-requirements-foundations.pdf"><span class="star" aria-hidden="true">&#9733;</span><span><b>Agile Requirements Foundations</b><span>June 2025</span></span></a></li><li><a href="files/certificates/ba-and-pm-collaboration.pdf"><span class="star" aria-hidden="true">&#9733;</span><span><b>Business Analyst and Project Manager Collaboration</b><span>June 2025</span></span></a></li></ul></details></div>
 <p class="small" style="margin-top:14px">Certificates are LinkedIn Learning business analysis courses. Click one to open it.</p>
 <div class="toast" role="status" aria-live="polite" hidden><span class="badge"></span><span><span class="nm">Achievement unlocked</span><b></b></span></div>
 </div></section>
@@ -329,12 +333,12 @@ dialog.film{width:min(94vw,1200px)}dialog.film video{display:block;width:100%;he
 <style>
 footer{background:#E07A4B;color:#13294B;padding-block:52px}
 footer .pix{font-size:16px}
-footer h2{font:700 clamp(30px,3.8vw,44px)/1.1 var(--sans);letter-spacing:-.02em;margin-top:6px}
+footer h2{font:700 clamp(28px,3.8vw,44px)/1.1 var(--sans);letter-spacing:-.02em;margin-top:6px}
 footer p{font-size:18px;margin-top:10px}
 footer a{color:#13294B;font-weight:700}
 footer .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 body.night footer .btn{border-color:#13294B;color:#13294B;background:transparent}body.night footer .btn.solid{background:#13294B;border-color:#13294B;color:#F4F7FB}
-footer .ai{margin-top:32px;padding-top:16px;border-top:2px solid rgba(19,41,75,.3);font-size:15px}
+footer .ai{margin-top:32px;padding-top:16px;border-top:2px solid rgba(19,41,75,.3);font-size:16px}
 </style>
 <footer><div class="wrap">
 <span class="pix" data-countdown aria-hidden="true">Continue?</span>

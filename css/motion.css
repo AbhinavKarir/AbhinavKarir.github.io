@@ -129,15 +129,15 @@
 .boot .coin{position:absolute;left:50%;top:-50px;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF1C2,#F2B33D 55%,#B9781B);border:3px solid #8A5A12;animation:drop .85s .75s cubic-bezier(.55,0,.9,.4) both}
 @keyframes drop{0%{transform:translateY(-30px) scaleX(.2);opacity:0}30%{transform:translateY(0) scaleX(1);opacity:1}55%{transform:translateY(0) scaleX(.2)}100%{transform:translateY(86px) scaleX(.15);opacity:0}}
 .boot .cred{font:400 16px "Silkscreen",monospace;color:#F2B33D;margin-top:18px;opacity:0;animation:fade .15s 1.5s forwards}
-.boot .skip{position:absolute;right:20px;bottom:18px;font:700 14px var(--sans);color:#9FB1CC;background:none;border:2px solid #2B3D66;border-radius:8px;padding:8px 12px;cursor:pointer}
+.boot .skip{position:absolute;right:20px;bottom:18px;font:700 16px var(--sans);color:#9FB1CC;background:none;border:2px solid #2B3D66;border-radius:8px;padding:8px 12px;cursor:pointer}
 .boot.out .scr,.boot.out .skip{opacity:0}
 .boot.out .half.t{transform:translateY(-101%)}.boot.out .half.b{transform:translateY(101%)}
 
 /* ---------- Level banners: a stage card sweeps across each section ---------- */
 .anim section[id]{position:relative;overflow-x:clip}
 .lvl-banner{position:absolute;left:0;top:14px;z-index:5;pointer-events:none;white-space:nowrap;background:#F2B33D;color:#13294B;border:4px solid #13294B;box-shadow:6px 6px 0 #13294B;padding:8px 24px 10px;border-radius:6px;animation:sweep 2s cubic-bezier(.25,.8,.25,1) forwards}
-.lvl-banner small{display:block;font:400 13px "Silkscreen",monospace}
-.lvl-banner span{font:400 clamp(20px,2.8vw,30px)/1.1 "Bowlby One",sans-serif}
+.lvl-banner small{display:block;font:400 16px "Silkscreen",monospace}
+.lvl-banner span{font:400 clamp(20px,2.8vw,28px)/1.1 "Bowlby One",sans-serif}
 @keyframes sweep{0%{transform:translateX(100vw)}28%,68%{transform:translateX(calc(50vw - 50%))}100%{transform:translateX(-120%)}}
 
 /* ---------- Byte, the mascot who runs along the progress bar ---------- */
