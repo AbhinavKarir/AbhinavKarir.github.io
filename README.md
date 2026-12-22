@@ -6,6 +6,7 @@ My personal site: who I am, what role I'm looking for, my best dashboard, and an
 - `resume.html` and `files/Abhinav-Karir-Resume.pdf`: one-page resume
 - `play/missing-laptops.html`: the Missing Laptops game (rules in `js/logic.js`, data in `js/data.js`, page code in `js/game.js`)
 - `play/rescue-echo.html`: the Rescue Echo game (rules in `js/echo-logic.js`, page code in `js/echo-game.js`)
+- BA Quest Academy: the last arcade cabinet links to my user-story learning game at https://abhinavkarir.github.io/ba-quest-academy/ (its own repository)
 - `files/certificates/`: my LinkedIn Learning certificates
 - `media/`: the Project Echo documentary
 - `fonts/`: the site's fonts, with their licences
