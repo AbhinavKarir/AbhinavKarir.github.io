@@ -66,3 +66,27 @@ test("the 100/100 is always credited to the proposal, not the final paper", () =
 test("the trailer never plays on its own", () => {
   for (const p of pages) assert.ok(!/<video[^>]*autoplay/i.test(p.html), p.name);
 });
+test("every video and poster exists, and every video link has its pop-up", () => {
+  for (const p of pages) {
+    for (const [, f] of p.html.matchAll(/(?:poster|src)="(media\/[^"]+)"/g)) assert.ok(existsSync(join(dirname(p.path), f)), `${p.name} is missing ${f}`);
+    for (const [, id] of p.html.matchAll(/data-film="([^"]+)"/g)) assert.ok(p.html.includes(`id="film-${id}"`), `${p.name} has no pop-up for ${id}`);
+  }
+});
+test("the share image exists", () => {
+  const home = pages.find((p) => p.name === "index.html").html;
+  assert.ok(existsSync(join(ROOT, home.match(/og:image" content="https:\/\/abhinavkarir\.github\.io\/([^"]+)"/)[1])));
+});
+test("the sitemap lists only pages that exist", () => {
+  const map = readFileSync(join(ROOT, "sitemap.xml"), "utf8");
+  for (const [, path] of map.matchAll(/github\.io\/([^<]*)</g)) {
+    if (path === "ba-quest-academy/") continue;   // its own repository
+    assert.ok(existsSync(join(ROOT, path || "index.html")), path);
+  }
+});
+test("each of the five projects says what I'd do differently", () => {
+  assert.equal(pages.find((p) => p.name === "index.html").html.match(/<p class="next">/g).length, 5);
+});
+test("visits are counted only when a site code is set, and the page says so", () => {
+  assert.match(readFileSync(join(ROOT, "js/count.js"), "utf8"), /if \(CODE && real\)/);
+  assert.match(pages.find((p) => p.name === "index.html").html, /data-count-note hidden/);
+});
