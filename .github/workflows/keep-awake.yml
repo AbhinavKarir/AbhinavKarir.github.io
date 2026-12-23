@@ -1,0 +1,21 @@
+name: Keep the dashboard awake
+# Streamlit puts a free app to sleep after 12 hours without a visitor.
+# This visits the Dollars & Devices dashboard every 6 hours, and wakes it if it's asleep.
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock playwright@1
+      - run: npx playwright install --with-deps chromium
+      - run: node .github/scripts/keep-awake.mjs
