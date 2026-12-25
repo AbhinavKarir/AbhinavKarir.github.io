@@ -54,7 +54,7 @@ test("every internal link works", () => {
   }
 });
 test("the site credits AI help", () => {
-  assert.match(pages.find((p) => p.name === "index.html").html, /AI tools helped/);
+  assert.match(pages.find((p) => p.name === "index.html").html, /built with AI tools/);
 });
 
 test("the 100/100 is always credited to the proposal, not the final paper", () => {
