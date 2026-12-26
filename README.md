@@ -6,9 +6,10 @@ My personal site: who I am, what role I'm looking for, my best dashboard, and an
 - `resume.html` and `files/Abhinav-Karir-Resume.pdf`: one-page resume
 - `play/missing-laptops.html`: the Missing Laptops game (rules in `js/logic.js`, data in `js/data.js`, page code in `js/game.js`)
 - `play/rescue-echo.html`: the Rescue Echo game (rules in `js/echo-logic.js`, page code in `js/echo-game.js`)
+- `play/snowplow.html`: The $46,000 Snowplow, a one-minute story about a broken purchasing process (fonts in `play/snowplow-fonts.css`, link picture in `play/snowplow.jpg`)
 - BA Quest Academy: the first arcade cabinet links to my user-story learning game at https://abhinavkarir.github.io/ba-quest-academy/ (its own repository)
 - `files/certificates/`: my LinkedIn Learning certificates
-- `media/`: the arcade trailer, the BA Quest Academy trailer, a 20-second look at Dollars & Devices, and the Project Echo documentary
+- `media/`: the arcade trailer, the BA Quest Academy trailer, a 20-second look at Dollars & Devices, The $46,000 Snowplow in 45 seconds, and the Project Echo documentary
 - `404.html`, `robots.txt`, `sitemap.xml`: the lost-page screen and the files that help search engines
 - `js/count.js`: counts visits without cookies. Off until a GoatCounter site code is added
 - `.github/workflows/keep-awake.yml`: visits the live dashboard every 6 hours so Streamlit doesn't put it to sleep
