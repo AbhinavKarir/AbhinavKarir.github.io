@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The $46,000 Snowplow</title>
+<meta name="claude:search" content="A one-minute interactive story from a business analyst portfolio. You work in Finance for a made-up Ontario town and a $46,000 bill for a snowplow blade lands on your desk. Decide whether to pay it, see which papers never reached you, then try again with better rules and spot the wrong number. Realistic papers, a sticky note and red stamps on a deep blue desk.">
+<meta name="description" content="A $46,000 bill lands on your desk. Would you pay it? A one-minute story about how a town overpays, and three rules that stop it.">
+<link rel="icon" href="snowplow-icon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://abhinavkarir.github.io/play/snowplow.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abhinavkarir.github.io/play/snowplow.html">
+<meta property="og:image:alt" content="A $46,000 snowplow bill on a blue desk, beside the words: This bill just landed on your desk. Do you pay it?">
+<meta property="og:title" content="A $46,000 bill lands on your desk. Do you pay it?">
+<meta property="og:description" content="A one-minute look at how a town overpays, and three rules that stop it. By Abhinav Karir.">
+<meta property="og:image" content="https://abhinavkarir.github.io/play/snowplow.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="snowplow-fonts.css">
+<style>
+:root{color-scheme:light;--desk:#005778;--deep:#00405A;--red:#D31F20;--pen:#2B2F7A;--note:#F7C948;--ink:#16232A;--soft:#51636C;--rule:#B9C7CE;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 19px/1.5 Overpass,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,figure,ol,ul{margin:0}
+h1,h2{font-weight:900;line-height:1.04;letter-spacing:-.018em;text-wrap:balance}
+p,li{text-wrap:pretty}
+button{font:inherit;color:inherit}
+a{color:inherit;text-underline-offset:.2em}
+.w{max-width:1240px;margin:0 auto;padding-inline:32px}
+:focus-visible{outline:3px solid var(--note);outline-offset:3px}
+h1:focus{outline:0}
+.pen{font-family:"Nanum Pen Script","Segoe Print",cursive;color:var(--pen);line-height:1}
+.typed{font-family:"Courier Prime",Courier,monospace}
+@media(max-width:760px){.w{padding-inline:18px}body{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="inky" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 4.9" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
+
+<style>
+#desk{color:#fff;min-height:100svh;display:flex;flex-direction:column}
+.head{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:18px 0;width:100%;font-size:17px}
+.head a{min-height:44px;display:inline-flex;align-items:center}
+.ways{display:flex;gap:24px}
+.ways button{min-height:44px;padding:4px 0 0;background:none;border:0;border-bottom:3px solid transparent;color:#CFE6EF;cursor:pointer}
+.ways [aria-pressed=true]{color:#fff;font-weight:700;border-color:var(--red)}
+.set{flex:1;display:grid;gap:26px;width:100%;padding-block:24px 30px;align-content:center}
+.say{grid-area:say}
+.say h1{font-size:clamp(36px,5.2vw,68px)}
+.say p{margin-top:18px;font-size:21px;line-height:1.45;max-width:36em;color:#E6F3F8}
+.ask{margin-top:22px;border-top:1px solid #4F8FA8;max-width:32em}.ask div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:13px 0 10px;border-bottom:1px solid #4F8FA8}.ask dt{color:#CFE6EF;font-size:18px}.ask dd{font-weight:700;font-size:20px;line-height:1.3}
+.acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.act{min-height:54px;padding:4px 26px 0;border:0;border-radius:4px;background:var(--red);color:#fff;font-weight:700;font-size:19px;cursor:pointer;transition:background .15s}
+.act:hover{background:#B51617}.act:active{transform:translateY(2px)}
+.act.two{background:#fff;color:var(--ink)}.act.two:hover{background:#DCEBF1}
+figure[hidden]{display:none}
+#req{grid-area:req}#price{grid-area:price}#slip{grid-area:slip}#bill{grid-area:bill}
+figure{display:flex;flex-direction:column;transform-origin:0 0}
+figcaption{padding-top:12px;font-size:17px;line-height:1.35;color:#E6F3F8}
+figcaption:empty{display:none}
+.about{width:100%;padding-bottom:26px;font-size:17px;color:#CFE6EF}
+/* where things sit in each scene */
+[data-at=bill] .set{grid-template:"say bill"/minmax(0,1.12fr) minmax(0,.88fr);gap:72px;align-items:center}
+[data-at=truth] .set{grid-template:"say say say bill" auto "req price slip bill" auto/minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);gap:30px 24px}
+[data-at=truth] #bill{padding-left:36px;align-self:center}
+[data-at=truth] .say h1{font-size:clamp(34px,4.1vw,54px)}
+[data-at=match] .set{grid-template:"say say say say" auto "req price slip bill" auto/minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:34px 22px}
+[data-ask] .say h1{font-size:clamp(34px,4.4vw,58px)}
+[data-at=match] .say h1{font-size:clamp(34px,4.1vw,54px)}
+[data-at=match] .paper{flex:1;display:flex;flex-direction:column}
+[data-at=match] .f{flex:1;align-content:space-between}
+[data-at=match] #slip .f{align-content:start;gap:26px}
+[data-at=match] .stub{margin-top:auto}
+</style>
+<style>
+/* the papers: each one looks like the real thing, not like a card */
+.paper{position:relative;background:#fff;color:var(--ink);padding:22px 22px 24px;box-shadow:0 1px 1px rgba(0,20,30,.35),0 14px 28px -10px rgba(0,20,30,.55);font-size:15px;line-height:1.35;container-type:inline-size}
+.paper h2{font-size:19px;letter-spacing:0;line-height:1.15}
+.paper small{font-size:14px;color:var(--soft);display:block}
+.f{display:grid;gap:12px;margin-top:14px}
+.f div{border-bottom:1px solid var(--rule);padding-bottom:3px}
+.f dt{font-size:14px;color:var(--soft)}
+.f dd{min-height:27px;font-size:26px}
+.f .typed{font-size:17px;line-height:27px}
+.num{all:unset;box-sizing:border-box;position:relative;display:inline-block;font:inherit;color:inherit;isolation:isolate}
+.num::before{content:"";position:absolute;z-index:-1;inset:-.02em -.22em .06em;background:var(--note);transform:scaleX(0);transform-origin:0 50%;border-radius:3px 9px 4px 8px}
+[data-at=match]:not(.done) .num{cursor:pointer;text-decoration:underline dotted 2px;text-underline-offset:5px;padding-block:9px;margin-block:-9px}
+[data-at=match]:not(.done) .num:hover{color:var(--red)}
+.num:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.caught #wrong::before{transform:scaleX(1);transition:transform .45s .05s var(--ease)}
+.no{animation:no .3s}@keyframes no{25%{translate:-4px}75%{translate:4px}}
+#price .paper.note{background:var(--note);padding:22px 20px 34px;box-shadow:0 1px 1px rgba(0,20,30,.3),0 18px 22px -14px rgba(0,20,30,.7)}
+.note p{font-size:31px;color:#1C2060}.note p+p{margin-top:10px}
+#slip .paper{background:#D9EDF5;padding-top:32px}
+#slip .paper::before{content:"";position:absolute;inset:0 0 auto;height:14px;background:radial-gradient(circle at 10px 7px,var(--desk) 3.6px,transparent 4.2px) 0 0/20px 14px;border-bottom:1px dashed #8FB3C2}
+#slip .f div{border-color:#97B9C7}
+#bill .paper{padding:0}
+.lh{padding:24px 24px 18px;border-bottom:5px solid var(--red)}
+.lh b{font:800 clamp(18px,8.6cqi,33px)/1.05 "Hepta Slab",Rockwell,serif;letter-spacing:-.02em;color:var(--red);display:block}
+.lh small{margin-top:6px}
+.inv{padding:18px 24px 22px;font-size:16px}
+.inv dl{display:grid;gap:5px}
+.inv dl div{display:flex;justify-content:space-between;gap:10px}
+.inv dt{color:var(--soft)}.inv dd{text-align:right}
+.line{display:flex;justify-content:space-between;gap:12px;border-block:1px solid var(--ink);padding:10px 0 8px;margin-top:18px}
+.due{margin-top:18px}
+.due strong{display:block;font:700 clamp(30px,14.5cqi,58px)/1.05 "Courier Prime",Courier,monospace;letter-spacing:-.05em}
+.stub{border-top:2px dashed var(--rule);padding:12px 24px 14px;font-size:14px;color:var(--soft)}
+.stamp{position:absolute;right:18px;bottom:14px;padding:.16em .3em 0;border:.11em solid var(--red);border-radius:.12em;color:var(--red);font:900 clamp(27px,14cqi,58px)/1 Overpass,sans-serif;text-transform:uppercase;mix-blend-mode:multiply;filter:url(#inky);opacity:0}
+.stamp.on{opacity:.92;animation:hit .22s cubic-bezier(.4,0,1,1)}
+@keyframes hit{from{scale:1.9;opacity:0}}
+@container(max-width:250px){.lh{padding:18px 14px 12px}.inv{padding:12px 14px 58px;font-size:15px}.inv dl div:first-child,.stub{display:none}.stamp{right:12px;bottom:14px}}
+@media(max-width:900px){
+ #desk{min-height:0}
+ .set{align-content:start;padding-block:18px 40px}
+ .say p{font-size:19px;margin-top:12px}.acts{margin-top:20px}
+ [data-at=bill] .set{grid-template:"say" auto "bill" auto/minmax(0,1fr);gap:26px}
+ [data-at=bill] #bill{max-width:460px}
+ [data-at=truth] .set,[data-at=match] .set{grid-template:"say say" auto "req price" auto "slip bill" auto/minmax(0,1fr) minmax(0,1fr);gap:22px 14px}
+ [data-at=match] .set{grid-template-areas:"say say" "price bill" "req slip"}
+ [data-at=match] .f{align-content:start}
+ [data-at=truth] #bill{padding-left:0;align-self:stretch}
+ [data-at=truth] .paper{flex:1}
+ .paper{padding:16px 14px 18px}.paper h2{font-size:17px}.f{gap:9px;margin-top:10px}.f dd{font-size:23px}.f .typed{font-size:15px}
+ .note p{font-size:26px}
+}
+@media(max-width:560px){[data-at=bill] .say h1{font-size:32px}[data-at=bill] .set{gap:20px}[data-at=bill] .lh{padding:14px 18px 10px}[data-at=bill] .lh b{font-size:23px}[data-at=bill] .lh small{margin-top:2px}[data-at=bill] .inv{padding:10px 18px 12px}[data-at=bill] .inv dl{gap:0}[data-at=bill] .line{margin-top:8px;padding:6px 0 4px}[data-at=bill] .due{margin-top:8px}[data-at=bill] .due strong{font-size:42px}.set{padding-block:8px 22px}.say p{margin-top:8px}.acts{margin-top:14px!important}.about{font-size:16px}.ask div{gap:10px}.ask dt{font-size:16px}.ask dd{font-size:18px}.head{font-size:16px}.ways{gap:16px}.acts{gap:10px}.act{flex:1 1 auto;padding-inline:14px;font-size:18px}}
+</style>
+<main>
+<section id="desk" data-at="bill">
+<div class="w head"><a href="../index.html#arcade">Abhinav Karir</a>
+<div class="ways" role="group" aria-label="Choose a version"><button id="old" aria-pressed="true">Old way</button><button id="new" aria-pressed="false">New way</button></div></div>
+<div class="w set">
+<div class="say" id="say" aria-live="polite"></div>
+
+<figure id="req" hidden><div class="paper"><h2>Purchase request</h2><small>Town of Maplewood</small>
+<dl class="f"><div><dt>Item</dt><dd class="pen">Snowplow blade</dd></div><div><dt>Expected price</dt><dd class="pen"><button class="num" data-ok="That’s Sam’s estimate, and it matches the order.">$40,000</button></dd></div><div><dt>Manager</dt><dd class="pen">Yes, Priya</dd></div><div><dt>Finance</dt><dd class="pen" id="fin"></dd></div></dl></div><figcaption></figcaption></figure>
+
+<figure id="price" hidden><div class="paper note" id="sticky"><p class="pen">Ray says ok!</p><p class="pen">1 blade, $40,000</p><p class="pen">tell Finance??</p></div>
+<div class="paper" id="po"><h2>Purchase order</h2><small>Town of Maplewood</small>
+<dl class="f"><div><dt>Order number</dt><dd class="typed">1042</dd></div><div><dt>Quantity</dt><dd class="typed"><button class="num" data-ok="One blade ordered, one delivered, one billed. That’s fine.">1 blade</button></dd></div><div><dt>Agreed price</dt><dd class="typed"><button class="num" data-ok="That’s the price both sides agreed to. Find the one that disagrees with it.">$40,000</button></dd></div><div><dt>Supplier</dt><dd class="typed">Ray’s Plow</dd></div></dl></div><figcaption></figcaption></figure>
+
+<figure id="slip" hidden><div class="paper"><h2>Delivery slip</h2><small>Ray’s Plow &amp; Parts</small>
+<dl class="f"><div><dt>Date</dt><dd class="typed">Nov 16</dd></div><div><dt>Delivered</dt><dd class="typed"><button class="num" data-ok="One blade ordered, one delivered, one billed. That’s fine.">1 blade</button></dd></div><div><dt>Received by</dt><dd class="pen">Sam</dd></div></dl></div><figcaption></figcaption></figure>
+
+<figure id="bill"><div class="paper"><div class="lh"><b>Ray’s Plow &amp; Parts</b><small id="invno">Invoice 3387</small></div>
+<div class="inv"><dl><div><dt>Bill to</dt><dd>Maplewood</dd></div><div><dt>Date</dt><dd>Nov 18</dd></div><div><dt>Your order</dt><dd id="ref"></dd></div></dl>
+<div class="line typed"><span>Snowplow blade</span><span>1</span></div>
+<div class="due">Amount due<strong><button class="num" id="wrong">$46,000</button></strong><small>before tax</small></div></div>
+<div class="stub">Due Nov 20</div>
+<span class="stamp" id="stamp"></span></div><figcaption></figcaption></figure>
+</div>
+<p class="w about">A one-minute look at how I find and fix a broken process. <a href="../media/snowplow.mp4">Or watch it in 45 seconds</a></p>
+</section>
+
+<style>
+.rules{background:#EDF3F6;padding-block:92px}
+.sheet{max-width:1040px;margin:0 auto;background:#fff;padding:60px 64px 64px;box-shadow:0 1px 1px rgba(0,20,30,.2),0 20px 40px -20px rgba(0,20,30,.4)}
+.sheet h2{font-size:clamp(32px,4.2vw,50px);max-width:16em}
+.sheet>p{margin-top:16px;max-width:36em;color:var(--soft)}
+.sheet ol{list-style:none;padding:0;margin-top:40px}
+.sheet li{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px 56px;padding-block:28px;border-top:1px solid var(--rule)}
+.sheet h3{font-size:25px;line-height:1.22;font-weight:700;letter-spacing:-.005em}
+.sheet li p{margin-top:8px;color:var(--soft)}
+.sheet li .pen{font-size:31px;line-height:1.06;color:var(--pen);margin:0}
+.asks{background:var(--desk);color:#fff;padding-block:84px 92px}
+.asks h2{font-size:clamp(32px,4.2vw,50px);max-width:15em}
+.asks ul{list-style:none;padding:0;margin-top:38px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.asks li{background:var(--note);color:#1C2060;font-size:40px;line-height:1.04;padding:26px 24px 30px;aspect-ratio:5/3.6;box-shadow:0 1px 1px rgba(0,20,30,.3),0 20px 24px -16px rgba(0,20,30,.7)}
+footer{background:var(--deep);color:#DCEBF2;padding-block:34px 44px;font-size:16px}
+footer p{max-width:46em}footer p+p{margin-top:12px}
+@media(max-width:760px){.rules{padding-block:0}.sheet{margin-inline:-18px;padding:52px 18px 40px;box-shadow:none}.sheet li{grid-template-columns:minmax(0,1fr)}.asks{padding-block:52px 60px}.asks ul{grid-template-columns:minmax(0,1fr);gap:18px}.asks li{font-size:34px;aspect-ratio:auto;padding-bottom:40px}}
+</style>
+<section class="rules" id="rules"><div class="w"><div class="sheet">
+<h2>Three rules that would have saved $6,000</h2>
+<p>Ray typed one wrong number. The bigger problem was that nobody at the town could tell. My notes on how I’d test each rule are in pen.</p>
+<ol>
+<li><div><h3>Over $25,000, the manager and Finance both say yes before anyone orders.</h3><p>Last time, Finance found out when the bill came.</p></div><p class="pen">Try to order at $25,001 with only one yes. It shouldn’t go through.</p></li>
+<li><div><h3>Every order gets a number and a price in writing.</h3><p>Last time, the price lived on a sticky note.</p></div><p class="pen">Send a bill with no order number. It should be sent back.</p></li>
+<li><div><h3>No payment until the order, the delivery and the bill agree.</h3><p>Last time, nobody had all three.</p></div><p class="pen">Bill $46,000 on a $40,000 order. It should stop and show the $6,000 gap.</p></li>
+</ol></div></div></section>
+<section class="asks"><div class="w"><h2>What I’d ask the town before building anything</h2>
+<ul class="pen"><li>A bill is $20 off. Do we still stop it?</li><li>Priya’s on vacation. Who says yes?</li><li>The blade breaks in a storm. What then?</li></ul></div></section>
+</main>
+<footer><div class="w">
+<p>Maplewood, its people, Ray’s Plow &amp; Parts and the prices are made up. The $25,000 limit comes from a real policy: Severn, Ontario <a href="https://www.severn.ca/media/w4zdwnvz/c-20-procurement-purchasing-policy-2026.pdf">asks at least three suppliers to bid above it</a>. Checking the order, delivery and bill against each other is called three-way matching.</p>
+<p>A concept by Abhinav Karir, built with help from AI tools. It isn’t a real purchasing system.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id),desk=$('desk'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+const figs=['req','price','slip','bill'].map($);
+const cap=(id,t)=>$(id).querySelector('figcaption').textContent=t;
+
+// Each scene: what it says, what the buttons do, and which papers are on the desk.
+const missing='The agreed price was $40,000. These papers would have told you, but none of them reached Finance.';
+const scenes={
+ bill:{at:'bill',h:'This bill just landed on your desk.<br>Do you pay it?',p:'You work in Finance for the Town of Maplewood. This is all you have.',acts:[['Pay $46,000','paid'],['Question it','asked','two']]},
+ paid:{at:'truth',h:'You just overpaid by $6,000.',p:missing,acts:[['Try it with better rules','match']],stamp:'Paid'},
+ asked:{at:'bill',h:'Good instinct. So you ask around.',ask:[['Priya, the manager','“I’m away until Monday.”'],['Sam, who ordered it','“Out plowing. Call you later?”'],['Ray, the supplier','“It’s due Friday.”']],acts:[['It’s Friday. Now what?','late']]},
+ late:{at:'truth',h:'You asked. Nobody could show you a price.',p:'So the bill was paid, $6,000 too high. You weren’t careless. These papers existed, but none of them reached Finance.',acts:[['Try it with better rules','match']],stamp:'Paid'},
+ match:{at:'match',h:'Same bill, but now you have every paper.',p:'One number doesn’t belong. Tap it.',acts:[]},
+ caught:{at:'match',h:'Caught it. The bill is on hold.',p:'It’s $6,000 more than the order, so no money leaves the bank until Ray explains it.',acts:[['Call Ray','fixed']],stamp:'Hold'},
+ fixed:{at:'match',h:'Ray fixed it. The town pays $40,000.',p:'The order, the delivery and the bill all agree now, and the town keeps its $6,000.',acts:[['See the rules','rules'],['Start over','bill','two']],stamp:'Paid'}
+};
+let now='bill';
+
+function draw(name){
+ const s=scenes[name],isNew=s.at==='match',all=s.at!=='bill';
+ desk.dataset.at=s.at;desk.toggleAttribute('data-ask',!!s.ask);desk.classList.toggle('caught',name==='caught');desk.classList.toggle('done',name==='caught'||name==='fixed');
+ $('say').innerHTML=`<h1 tabindex="-1">${s.h}</h1>${s.ask?`<dl class="ask">${s.ask.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`:`<p id="hint">${s.p}</p>`}${s.acts.length?`<div class="acts">${s.acts.map(([t,go,c])=>`<button class="act ${c||''}" data-go="${go}">${t}</button>`).join('')}</div>`:''}`;
+ for(const f of figs.slice(0,3))f.hidden=!all;
+ $('sticky').hidden=isNew;$('po').hidden=!isNew;
+ $('sticky').style.display=isNew?'none':'';$('po').style.display=isNew?'':'none';
+ $('fin').textContent=isNew?'Yes, in budget':'';
+ $('ref').textContent=isNew?'1042':'none given';
+ cap('req',isNew?'':'Left in the manager’s drawer');cap('price',isNew?'':'Stuck to someone’s monitor');cap('slip',isNew?'':'Forgotten in Sam’s truck');
+ for(const b of document.querySelectorAll('.num'))b.disabled=name!=='match';
+ $('wrong').textContent=name==='fixed'?'$40,000':'$46,000';$('invno').textContent=name==='fixed'?'Invoice 3387, corrected':'Invoice 3387';
+ $('stamp').textContent=s.stamp||'';$('stamp').classList.remove('on');
+ $('old').setAttribute('aria-pressed',!isNew);$('new').setAttribute('aria-pressed',isNew);
+}
+
+// Papers glide from where they were to where they belong. New ones slide in from below.
+function go(name,quiet){
+ if(name==='rules')return $('rules').scrollIntoView({behavior:calm.matches?'auto':'smooth'});
+ const before=new Map(figs.filter(f=>!f.hidden).map(f=>[f,f.getBoundingClientRect()])),same=scenes[name].at===scenes[now].at;
+ now=name;draw(name);
+ if(name==='fixed'&&!calm.matches)$('wrong').animate([{transform:'translateY(-14px)',opacity:0},{transform:'none',opacity:1}],{duration:450,easing:'cubic-bezier(.22,1,.36,1)'});
+ if(desk.getBoundingClientRect().top<-40)desk.scrollIntoView({behavior:'auto'});
+ if(!quiet)$('say').firstChild.focus({preventScroll:true});
+ const ease='cubic-bezier(.22,1,.36,1)';
+ if(!calm.matches&&!same)figs.filter(f=>!f.hidden).forEach((f,i)=>{
+  const a=before.get(f),b=f.getBoundingClientRect();
+  f.animate(a?[{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width})`},{transform:'none'}]
+             :[{transform:'translateY(110px)',opacity:0},{transform:'none',opacity:1}],{duration:a?620:560,delay:a?0:260+i*90,easing:ease,fill:'backwards'});
+ });
+ if(scenes[name].stamp)setTimeout(()=>{if(now===name)$('stamp').classList.add('on')},calm.matches?0:same?420:640);
+}
+
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);
+ const n=e.target.closest('.num');if(!n||now!=='match')return;
+ if(n.id==='wrong')return go('caught');
+ $('hint').textContent=n.dataset.ok;n.classList.remove('no');void n.offsetWidth;n.classList.add('no');
+});
+$('old').addEventListener('click',()=>go('bill',1));
+$('new').addEventListener('click',()=>go('match',1));
+draw('bill');
+if(!calm.matches)$('bill').animate([{transform:'translateY(120px)',opacity:0},{transform:'none',opacity:1}],{duration:700,delay:150,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+}
+</script>
+<script src="../js/count.js"></script>
+</body>
+</html>
