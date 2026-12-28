@@ -43,6 +43,7 @@ class Component extends DCLogic {
     if (this.state.still || typeof IntersectionObserver === 'undefined' || !this.page.animate) return;
     const ease = 'cubic-bezier(.2,.8,.2,1)', plays = new Map();
     this.page.querySelectorAll('.ty').forEach((w) => {
+      if (w.closest('h1')) return; // the headline always shows in full
       const n = Math.max(4, w.textContent.length), ms = 240 + n * 55;
       const show = w.animate([{ clipPath: 'inset(-10% 100% -10% 0)' }, { clipPath: 'inset(-10% -4% -10% 0)' }], { duration: ms, easing: 'steps(' + n + ',end)', fill: 'backwards', delay: 260 });
       show.pause(); plays.set(w, [show]);
