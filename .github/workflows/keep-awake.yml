@@ -1,9 +1,10 @@
 name: Keep the dashboard awake
 # Streamlit puts a free app to sleep after 12 hours without a visitor.
-# This visits the Dollars & Devices dashboard every 6 hours, and wakes it if it's asleep.
+# This visits the Dollars & Devices dashboard every 2 hours, and wakes it if it's asleep.
+# GitHub often starts scheduled jobs hours late or skips them. At every 6 hours, real gaps reached 14 hours.
 on:
   schedule:
-    - cron: "23 */6 * * *"
+    - cron: "17 */2 * * *"
   workflow_dispatch:
 permissions:
   contents: read

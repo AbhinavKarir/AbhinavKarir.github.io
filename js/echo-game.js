@@ -24,7 +24,7 @@ function meter(key, value) {
     el("div", { class: "row" }, el("span", {}, METERS[key]),
       el("strong", { class: good ? "ok" : "bad" }, `${value} ${good ? "\u2713" : "\u2717"}`)),
     el("div", { class: "track", role: "img", "aria-label": `${METERS[key]} ${value} out of 100, goal ${GOAL} or less` },
-      el("div", { class: "fill", style: `width:${value}%;background:${good ? "#2A9D90" : "#E07A4B"}` }),
+      el("div", { class: "fill", style: `width:${value}%;background:${good ? "var(--g)" : "var(--p)"}` }),
       el("span", { class: "line" })));
 }
 
@@ -55,13 +55,11 @@ function drawPlan(focusId) {
 function run() {
   done = true;
   const r = outcome(picks);
-  if (r.rescued) { try { localStorage.setItem("ach-echo", "1"); } catch {} }
   window.sfx?.(r.rescued ? "unlock" : "bad");
   const missed = Object.keys(r.passed).filter((k) => !r.passed[k]).map((k) => METERS[k].toLowerCase());
   root.replaceChildren(el("div", { class: "result" },
-    el("p", { class: "pix", style: "color:#F2B33D" }, "Day 90"),
+    el("p", { style: "font-weight:900;margin:0" }, "Day 90"),
     el("h2", { id: "res", tabindex: "-1" }, r.rescued ? "Echo is rescued." : "Echo didn't make it."),
-    r.rescued ? el("p", { class: "pix", style: "color:#5FD3C4" }, "Achievement unlocked: Rescuer") : "",
     el("p", {}, r.rescued
       ? `You spent $${r.spent}k and got every meter to ${GOAL} or less.`
       : `You spent $${r.spent}k, but ${missed.join(" and ")} stayed too high.`),
@@ -69,7 +67,7 @@ function run() {
     el("p", {}, "The lesson from the real project: fixing the technology isn't enough. A rescue also has to win customers back and protect the team doing the work."),
     el("div", { class: "row" },
       el("button", { type: "button", class: "btn solid", onclick: () => { picks = []; done = false; drawPlan(); } }, "Play again"),
-      el("a", { class: "btn", href: "../index.html#arcade" }, "Watch the Echo documentary"))));
+      el("a", { class: "btn", href: "../index.html#watch" }, "Watch the Project Echo story"))));
   document.getElementById("res").focus();
 }
 

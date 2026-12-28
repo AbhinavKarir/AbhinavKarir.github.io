@@ -18,6 +18,20 @@ function el(tag, attrs = {}, ...kids) {
 }
 const row = (k, v) => el("div", {}, el("dt", {}, k), el("dd", {}, v));
 
+// The line at the top: one stop per batch, and the train sits at the batch you are on.
+const TRAIN = document.querySelector(".line .tr svg");
+let was = 0;
+function trip() {
+  const n = state.lots.length, at = Math.min(state.index, n - 1), t = TRAIN.cloneNode(true);
+  const line = el("div", { class: "trip", "aria-hidden": "true" });
+  state.lots.forEach((lot, i) => { const p = state.picks[i]; line.append(el("i", { class: p === undefined ? "" : p === findProblem(lot) ? "yes" : "no" })); });
+  t.style.animation = "none";
+  t.style.left = was / (n - 1) * 94 + "%";
+  requestAnimationFrame(() => requestAnimationFrame(() => { t.style.left = at / (n - 1) * 94 + "%"; was = at; }));
+  line.append(t);
+  return line;
+}
+
 function update(newState, focusId) {
   state = newState;
   draw();
@@ -61,7 +75,7 @@ function drawBatch() {
         last ? "See your result" : "Next batch")));
   }
 
-  root.replaceChildren(
+  root.replaceChildren(trip(),
     el("div", { class: "intro" }, el("p", {}, "A bank retired these devices. Does the vendor\u2019s receipt match what was sent?"),
       el("p", {}, el("strong", {}, `Batch ${state.index + 1} of ${state.lots.length}`))),
     el("p", { class: "rule-line" }, "Expect one receipt, a weight within 5%, and a destruction certificate if the devices held data."),
@@ -70,11 +84,9 @@ function drawBatch() {
 }
 
 function drawEnd() {
-  try { localStorage.setItem("ach-laptops", "1"); } catch {}
   window.sfx?.("unlock");
-  root.replaceChildren(el("div", { class: "end" },
+  root.replaceChildren(trip(), el("div", { class: "end" },
     el("h2", { id: "endTitle", tabindex: "-1" }, resultLine(score(state))),
-    el("p", { class: "pix", style: "color:#F2B33D" }, "Achievement unlocked: Auditor"),
     el("p", {}, "The Dollars & Devices dashboard runs these checks and more on 360 batches, gives every problem an owner, and tracks how long it has been open."),
     el("div", { class: "row" },
       el("a", { class: "btn solid", href: "https://dollars-and-devices-abhinav.streamlit.app/" }, "Open the dashboard"),
