@@ -1,42 +1,31 @@
-@font-face{font-family:"Bowlby One";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/bowlby-one-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Silkscreen";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/silkscreen-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Public Sans";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/public-sans-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Public Sans";font-weight:500;font-style:normal;font-display:swap;src:url(../fonts/public-sans-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Public Sans";font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/public-sans-latin-700-normal.woff2) format("woff2")}
-:root{color-scheme:light dark;
---bg:light-dark(#FBFCFE,#0E1A2E);--ink:light-dark(#13294B,#E8EEF6);--soft:light-dark(#4F627A,#A9B8CB);
---panel:light-dark(#FFFFFF,#16243B);--wash:light-dark(#E3EBF5,#1A2B45);--line:light-dark(#13294B,#8FA3BD);
---blue:light-dark(#2F5FA8,#8DB3EE);--teal:light-dark(#0E7C74,#5CC6BA);--navy:#13294B;--amber:#F2A600;
---sans:"Public Sans","Segoe UI",Arial,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Shared by the resume, the two games and the error page. The home page has its own css/home.css. */
+@font-face{font-family:Overpass;font-weight:100 900;font-display:swap;src:url(../fonts/overpass.woff2) format("woff2")}
+@font-face{font-family:Anybody;font-weight:100 900;font-stretch:50% 150%;font-display:swap;src:url(../fonts/anybody.woff2) format("woff2")}
+:root{--g:#B8F2D6;--i:#14213D;--p:#E8391F;--s:#E4FAEF;--soft:#46536E}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 var(--sans);overflow-x:clip}
-html{overflow-x:clip}
-h1,h2,h3{font-family:var(--sans);font-weight:700;letter-spacing:-.015em;line-height:1.1;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--i);font:19px/1.5 Overpass,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;letter-spacing:-.02em;line-height:1.1;margin:0}
 p{margin:0}
-a{color:var(--blue)}a:hover{color:var(--ink)}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--focus,var(--teal));outline-offset:3px}
-/* Focus ring follows the band behind it: amber on dark navy, navy on light surfaces */
-body.night{--focus:#F2B33D}.day,.feat,article,footer,header.top,dialog.zoom .zhead{--focus:#13294B}.ach .win.yours{--focus:#F2B33D}
+a{color:inherit;text-decoration-thickness:3px;text-underline-offset:5px}a:hover{text-decoration-thickness:5px}
+a:focus-visible,button:focus-visible{outline:4px solid var(--i);outline-offset:3px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;font:700 16px var(--sans);text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
-.btn.solid{background:var(--ink);color:var(--bg)}
-.btn.solid:hover{color:var(--bg);opacity:.9}
-.note{font-size:16px;color:var(--soft)}
+.big{font-family:Anybody,Overpass,sans-serif;font-weight:900;font-variation-settings:"wdth" 70;text-transform:uppercase;line-height:.86;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:5px 28px 0;font:800 19px/1.2 Overpass,sans-serif;text-decoration:none;border:0;border-radius:999px;color:var(--i);background:var(--g);cursor:pointer}
+.btn:hover{text-decoration:underline;text-underline-offset:5px}
+.btn.solid{background:var(--p);color:#fff}
+.btn:disabled{background:#D9DEE6;color:#5A657C;cursor:not-allowed;text-decoration:none}
+.note{font-size:18px;color:var(--soft)}
+/* The line across the top, with the red train arriving */
+.line{background:var(--g);position:relative;overflow:hidden;padding-bottom:44px}
+.line .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 28px;padding-top:12px}
+.line .me{font-weight:900;font-size:24px;letter-spacing:-.02em;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.line nav{display:flex;align-items:center;gap:0 24px;font-weight:800;font-size:18px}
+.line nav a{display:inline-flex;align-items:center;min-height:44px}
+.line::after{content:"";position:absolute;left:0;right:0;bottom:12px;height:8px;background:var(--i)}
+.line .tr{position:absolute;z-index:1;left:0;right:0;bottom:12px;height:34px;pointer-events:none}
+.line .tr svg{position:absolute;bottom:0;height:34px;width:60px;left:var(--at,46%);animation:arrive 1.5s cubic-bezier(.12,.7,.2,1)}
+@keyframes arrive{from{left:-80px}}
+.snd{cursor:pointer;border:0;background:none;color:var(--i);width:44px;height:44px;padding:4px}.snd svg{width:36px;height:36px;display:block}
+@media (max-width:480px){.line nav{gap:0 16px}.line .me{font-size:21px}.line nav{font-size:17px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* Night arcade theme, used by the home page and the game */
-body.night{--bg:#121F3D;--ink:#F4F7FB;--soft:#B9C7DC;--panel:#1B2B52;--wash:#22355F;--line:#4E6597;--blue:#9DC0F5;--teal:#5FD3C4;color-scheme:dark;background:var(--bg);color:var(--ink)}
-.disp{font-family:"Bowlby One",var(--sans);font-weight:400;letter-spacing:.01em}
-.pix{font-family:"Silkscreen",ui-monospace,monospace}
-.btn.coin{background:#F2B33D;border-color:#F2B33D;color:#13294B}
-.btn.coin:hover{background:#FFD27A;border-color:#FFD27A;color:#13294B}
-body.night .btn{border-color:var(--ink);color:var(--ink)}
-body.night .btn.coin{color:#13294B;border-color:#F2B33D}
-body.night .btn.solid{background:#F2B33D;border-color:#F2B33D;color:#13294B}
-body.night .btn.solid:hover{background:#FFD27A;border-color:#FFD27A;color:#13294B}
-
-/* Disabled controls read as unavailable */
-.btn:disabled,.btn[aria-disabled=true]{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
-
-/* Printing never hides the lists that reveal on scroll */
-@media print{.anim .ach li,.anim .board li{opacity:1!important;transform:none!important}}

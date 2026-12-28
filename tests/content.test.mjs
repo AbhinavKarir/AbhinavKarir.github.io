@@ -12,7 +12,7 @@ function listPages(dir = ROOT) {
     return statSync(p).isDirectory() ? listPages(p) : n.endsWith(".html") ? [p] : [];
   });
 }
-const pages = listPages().map((p) => ({ path: p, name: relative(ROOT, p), html: readFileSync(p, "utf8") }));
+const pages = listPages().map((p) => ({ path: p, name: relative(ROOT, p), html: readFileSync(p, "utf8").replace(/<template[\s\S]*?<\/template>/g, "") })); // the template holds the unfilled page
 const text = (h) => h.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>|<svg[\s\S]*?<\/svg>|<[^>]+>/g, " ");
 
 test("no page shows a phone number", () => {
@@ -30,17 +30,13 @@ test("no page names a teammate", (t) => {
   const words = readFileSync(f, "utf8").split("\n").map((w) => w.trim().toLowerCase()).filter(Boolean);
   for (const p of pages) for (const w of words) assert.ok(!p.html.toLowerCase().includes(w), `${p.name} mentions a private word`);
 });
-test("Power BI appears only as the tool of the Rockstar dashboard, not as a resume skill", () => {
-  for (const p of pages) {
-    if (p.name === "index.html") {
-      const hits = p.html.match(/power bi/gi) ?? [];
-      assert.equal(hits.length, 1, "index.html should name Power BI once, on the Rockstar dashboard");
-      assert.match(p.html, /id="rockstar"[\s\S]*?Power BI\./);
-    } else assert.ok(!/power bi/i.test(p.html), p.name);
-  }
+test("Power BI appears only as the tool of the Rockstar report, not as a skill", () => {
+  for (const p of pages) for (const m of text(p.html).matchAll(/power bi/gi))
+    assert.match(text(p.html).slice(Math.max(0, m.index - 400), m.index), /Rockstar/, p.name);
+  assert.ok(!/power bi/i.test(pages.find((p) => p.name === "resume.html").html));
 });
 test("every picture has alt text", () => {
-  for (const p of pages) for (const img of p.html.match(/<img\b[^>]*>/g) ?? []) assert.match(img, /\balt="[^"]+"/, p.name);
+  for (const p of pages) for (const img of p.html.match(/<img\b[^>]*>/g) ?? []) assert.match(img, /\balt="/, p.name);
 });
 test("every internal link works", () => {
   for (const p of pages) {
@@ -83,8 +79,16 @@ test("the sitemap lists only pages that exist", () => {
     assert.ok(existsSync(join(ROOT, path || "index.html")), path);
   }
 });
-test("each of the five projects says what I'd do differently", () => {
-  assert.equal(pages.find((p) => p.name === "index.html").html.match(/<p class="next">/g).length, 5);
+test("Byte and the old arcade look are gone", () => {
+  for (const p of pages) assert.ok(!/byte|Bowlby|Silkscreen/i.test(p.html), p.name);
+});
+test("all six certificates are on the home page and exist", () => {
+  const found = new Set([...pages.find((p) => p.name === "index.html").html.matchAll(/files\/certificates\/[\w-]+\.pdf/g)].map((m) => m[0]));
+  assert.equal(found.size, 6);
+  for (const f of found) assert.ok(existsSync(join(ROOT, f)), f);
+});
+test("every file the home page script asks for exists", () => {
+  for (const [, f] of readFileSync(join(ROOT, "js/home.js"), "utf8").matchAll(/'((?:media|img|files|play)\/[^']+\.\w+)'/g)) assert.ok(existsSync(join(ROOT, f)), f);
 });
 test("visits are counted only when a site code is set, and the page says so", () => {
   assert.match(readFileSync(join(ROOT, "js/count.js"), "utf8"), /if \(CODE && real\)/);

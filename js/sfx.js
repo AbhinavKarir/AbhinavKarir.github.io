@@ -1,85 +1,75 @@
-// Arcade sounds, made in the browser with Web Audio (no sound files).
-// Browsers only allow sound after the visitor clicks or presses a key,
-// so the "insert coin" sound plays on their first click or key press.
+// Soft sounds for the games, made in the browser with Web Audio (no sound files).
+// They match the home page: slow, warm notes with a little room around them. Off until the visitor presses the sound button.
 {
-  let on = true;
-  try { const s = localStorage.getItem("sound"); if (s) on = s === "on"; } catch {}
+  let on = false, ctx = null, out = null;
+  try { on = localStorage.getItem("chimes") === "on"; } catch {}
+  const NOTES = [196, 220, 246.94, 293.66, 329.63, 392]; // G major pentatonic, low
 
-  let ctx = null;
   const audio = () => {
     if (!ctx) {
       const A = window.AudioContext || window.webkitAudioContext;
       if (!A) return null;
       ctx = new A();
+      out = ctx.createGain(); out.gain.value = 0.62;
+      const soft = ctx.createBiquadFilter(), room = ctx.createConvolver(), wet = ctx.createGain();
+      soft.type = "lowpass"; soft.frequency.value = 1500; wet.gain.value = 0.5;
+      // The room: two seconds of softened noise, fading away.
+      const n = Math.floor(ctx.sampleRate * 2.4), b = ctx.createBuffer(2, n, ctx.sampleRate);
+      for (let c = 0; c < 2; c++) {
+        const x = b.getChannelData(c); let y = 0;
+        for (let i = 0; i < n; i++) { y += ((Math.random() * 2 - 1) - y) * 0.16; x[i] = y * Math.pow(1 - i / n, 3) * Math.min(1, i / 900); }
+      }
+      room.buffer = b;
+      out.connect(soft); soft.connect(ctx.destination); soft.connect(room); room.connect(wet); wet.connect(ctx.destination);
     }
     if (ctx.state === "suspended") ctx.resume();
     return ctx;
   };
 
-  // One square-wave beep: frequency f, starting `at` seconds from now, lasting `len` seconds.
-  const beep = (f, at, len, { wave = "square", vol = 0.07, to = 0 } = {}) => {
-    const c = audio();
-    if (!c) return;
-    const t = c.currentTime + at, o = c.createOscillator(), g = c.createGain();
-    o.type = wave;
-    o.frequency.setValueAtTime(f, t);
-    if (to) o.frequency.exponentialRampToValueAtTime(to, t + len);
-    g.gain.setValueAtTime(vol, t);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-    o.connect(g).connect(c.destination);
-    o.start(t);
-    o.stop(t + len + 0.02);
+  // One note: it swells in, then takes its time to fade.
+  const note = (hz, at, vol, len, rise = 0.05) => {
+    const t = ctx.currentTime + 0.02 + at;
+    for (const [times, loud, long] of [[1, 1, len], [2, 0.16, len * 0.6]]) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = hz * times;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(vol * loud, t + rise);
+      g.gain.setTargetAtTime(0, t + rise, long / 4);
+      o.connect(g).connect(out); o.start(t); o.stop(t + rise + long * 1.6);
+    }
   };
 
   const SOUNDS = {
-    coin: () => { beep(988, 0, 0.08); beep(1319, 0.08, 0.4); },                        // two-note coin "ding"
-    click: () => beep(660, 0, 0.05, { vol: 0.045 }),                                     // small blip
-    open: () => { beep(523, 0, 0.06); beep(659, 0.06, 0.06); beep(784, 0.12, 0.1); },   // rising: something opened
-    close: () => { beep(784, 0, 0.06); beep(659, 0.06, 0.06); beep(523, 0.12, 0.1); },  // falling: closed
-    good: () => { beep(784, 0, 0.07); beep(1047, 0.07, 0.16); },                        // right answer
-    bad: () => beep(170, 0, 0.28, { wave: "sawtooth", vol: 0.05, to: 85 }),             // wrong answer buzz
-    unlock: () => { [523, 659, 784, 1047].forEach((f, i) => beep(f, i * 0.09, 0.14)); beep(1319, 0.38, 0.35); },
-    coins: () => { for (let i = 0; i < 8; i++) { beep(988, i * 0.09, 0.06, { vol: 0.05 }); beep(1319, i * 0.09 + 0.05, 0.12, { vol: 0.05 }); } },
+    click: () => note(293.66, 0, 0.14, 0.45, 0.018),
+    good: () => { note(NOTES[2], 0, 0.15, 1.3); note(NOTES[4], 0.22, 0.16, 1.8, 0.07); },
+    bad: () => { note(NOTES[2], 0, 0.13, 0.9, 0.06); note(NOTES[0], 0.26, 0.14, 1.4, 0.08); },
+    unlock: () => [0, 2, 3, 5].forEach((n, i) => note(NOTES[n], i * 0.2, 0.15, 1.9, 0.06)),
   };
-
   let last = 0;
   window.sfx = (name) => {
-    if (!on || !SOUNDS[name]) return;
+    if (!on || !SOUNDS[name] || !audio()) return;
     last = performance.now();
     try { SOUNDS[name](); } catch {}
   };
 
-  // Sound on/off switch in the header (only on the home page); the choice is remembered.
   const btn = document.querySelector("[data-sound]");
   const show = () => {
     if (!btn) return;
-    btn.hidden = !(window.AudioContext || window.webkitAudioContext);
+    btn.setAttribute("aria-label", on ? "Turn the sound off" : "Turn the sound on");
     btn.setAttribute("aria-pressed", String(on));
-    btn.innerHTML = `Sound<span class="st"> ${on ? "on" : "off"}</span>`;
+    btn.innerHTML = `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 15H13L22 8V32L13 25H7Z" fill="currentColor"/><path d="${on ? "M27 14Q32 20 27 26M31 9Q40 20 31 31" : "M28 15L37 25M37 15L28 25"}" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>`;
   };
   btn?.addEventListener("click", () => {
     on = !on;
-    try { localStorage.setItem("sound", on ? "on" : "off"); } catch {}
+    try { localStorage.setItem("chimes", on ? "on" : "off"); } catch {}
     show();
-    if (on) window.sfx("coin");
+    window.sfx("unlock");
   });
   show();
 
-  // First click or key press on the page: insert coin.
-  let coined = false;
-  const firstTouch = (e) => {
-    if (coined) return;
-    coined = true;
-    if (!e.target.closest?.("[data-sound]")) window.sfx("coin");
-  };
-  addEventListener("pointerdown", firstTouch, true);
-  addEventListener("keydown", firstTouch, true);
-
-  // Every other button or link gets a blip, unless it just made its own sound.
+  // Any other button gives a rail click, unless it just made its own sound.
   document.addEventListener("click", (e) => {
     const el = e.target.closest("a, button");
-    if (!el || el.matches("[data-sound]") || el.closest("[data-nosfx]") || performance.now() - last < 150) return;
-    if (el.matches("[data-read]")) window.sfx(el.getAttribute("aria-expanded") === "true" ? "open" : "close");
-    else window.sfx("click");
+    if (el && !el.matches("[data-sound]") && performance.now() - last > 150) window.sfx("click");
   });
 }
