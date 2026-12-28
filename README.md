@@ -1,6 +1,6 @@
 # Abhinav Karir: portfolio website
 
-My personal site: who I am, what role I'm looking for, my best dashboard, and an arcade of projects with a one-minute analyst game.
+My personal site: who I am, what I do, my best dashboard, and an arcade of projects with a one-minute analyst game.
 
 - `index.html`: home page
 - `resume.html` and `files/Abhinav-Karir-Resume.pdf`: one-page resume
