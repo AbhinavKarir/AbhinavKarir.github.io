@@ -11,6 +11,11 @@ a:focus-visible,button:focus-visible{outline:4px solid var(--i);outline-offset:3
 .end a:focus-visible,.end button:focus-visible{outline-color:var(--pt)}
 .solid:hover{text-decoration:underline !important;text-underline-offset:5px}
 @media (hover:hover){.opt:hover{background:var(--g) !important}}
+/* Skip link: hidden until a keyboard user tabs to it */
+.skip{position:absolute;left:12px;top:-80px;z-index:70;background:#14213D;color:#fff;font:800 19px/1.2 Overpass,sans-serif;padding:16px 22px 12px;border-radius:999px}.skip:hover{color:#fff}.skip:focus{top:10px}
+main:focus{outline:0}
+/* The page behind an open pop-up stays still */
+html:has(.veil){overflow:hidden}
 .wrap{max-width:1640px;margin:0 auto;padding:0 var(--px);position:relative}
 .big{font-family:Anybody,Overpass,sans-serif;font-weight:900;font-variation-settings:"wdth" 70;text-transform:uppercase;letter-spacing:-0.01em;line-height:.86}
 .say{font-weight:900;text-transform:uppercase;font-size:clamp(28px,3.7vw,50px);line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
@@ -148,7 +153,8 @@ a:focus-visible,button:focus-visible{outline:4px solid var(--i);outline-offset:3
 .still .shots img+img,.still .ring svg,.still .tick ul,.still .alarm{animation:none}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.pm *,.pm *::before,.pm *::after{transition:none !important}.shots img+img,.ring svg,.tick ul,.alarm,.party{animation:none !important}}
 
-@media (max-width:480px){.who{font-size:20px !important;padding-top:16px !important}.tools{right:8px}.tools{right:4px}}@media (max-width:374px){.tools button{width:36px;height:44px}}
+@media (max-width:480px){.who{font-size:20px !important;padding-top:16px !important}.tools{right:8px}.tools{right:4px}}/* Narrow phones: slimmer buttons, so they never cover the name */
+@media (max-width:430px){.tools{top:8px}.tools button{width:36px;height:36px;padding:3px}}@media (max-width:374px){.tools button{width:32px;height:32px;padding:2px}.who{font-size:18px !important;padding-left:14px !important}}
 .tools .snd[aria-pressed=true]{background:var(--p);color:var(--pt)}
 .top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:28px 92px;align-items:center}
 .stats{display:grid;gap:14px;max-width:360px;margin:0;padding:0;list-style:none}
@@ -175,7 +181,7 @@ a:focus-visible,button:focus-visible{outline:4px solid var(--i);outline-offset:3
 .p .go2{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:auto}
 .p .go2 a,.p .go2 button{cursor:pointer;border:0;background:none;padding:12px 0 8px;font:800 18px/1.25 Overpass,sans-serif;color:var(--i);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;min-height:44px}
 .p .go2 a:hover,.p .go2 button:hover{text-decoration-thickness:6px}
-.won{position:absolute;left:14px;top:14px;background:var(--p);color:var(--pt);font-weight:800;font-size:17px;line-height:1;padding:11px 14px 8px;border-radius:999px;animation:pop .5s ease-out}
+.won{position:absolute;left:14px;top:14px;background:var(--i);color:#fff;font-weight:800;font-size:17px;line-height:1;padding:11px 14px 8px;border-radius:999px;animation:pop .5s ease-out}
 .p.got .cap::after{transform:scaleX(1)}
 .gone{stroke-dasharray:10 9}
 .jobs{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:44px}
@@ -224,7 +230,7 @@ a:focus-visible,button:focus-visible{outline:4px solid var(--i);outline-offset:3
 @keyframes gfB{0%,15%{opacity:1}19%{opacity:.15}23%{opacity:1}26%{opacity:.3}29%{opacity:1}33%,90%{opacity:0}91%,100%{opacity:1}}
 .still .gapfix g{animation:none}@media (prefers-reduced-motion:reduce){.gapfix g{animation:none!important}}
 .who{white-space:nowrap}@media (min-width:1001px) and (max-width:1180px){.who{font-size:20px!important}.route a{font-size:16px}}
-@media (min-width:1101px) and (max-width:1320px){.top{gap:28px 74px!important}.top .frame{width:262px!important}.stats li{grid-template-columns:112px minmax(0,1fr)!important}.stats .big{font-size:50px!important}.acts p,.acts a,.acts button{white-space:nowrap;font-size:18px!important}}
+@media (min-width:1101px) and (max-width:1320px){.top{gap:28px 74px!important}.top .frame{width:262px!important}.stats li{grid-template-columns:112px minmax(0,1fr)!important}.stats .big{font-size:50px!important}.acts p,.acts a,.acts button{white-space:nowrap;font-size:18px!important}.acts .btn{font-size:19px!important}}
 @media (max-width:1100px){.intro{display:flex;flex-direction:column}.intro h1{order:-1;margin:4px auto 36px!important}}
 @media (max-width:800px){.side{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.side button{cursor:pointer;min-height:52px;border:4px solid var(--i);border-radius:999px;background:none;color:var(--i);font:900 20px/1 Overpass,sans-serif;padding:6px 0 0}.side button[aria-pressed=true]{background:var(--i);color:#fff}.wipe,.grip,.wideonly{display:none}.lay.old{transition:clip-path .4s cubic-bezier(.6,0,.2,1)}.map.b .lay.old{clip-path:inset(0 0 0 0)!important}.map.a .lay.old{clip-path:inset(0 100% 0 0)!important}}
 @media (max-width:700px){.go span{width:68px;height:68px;border-width:4px}.go svg{width:32px!important}}

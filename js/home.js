@@ -160,7 +160,8 @@ class Component extends DCLogic {
   }
   watch(i) {
     this.setState({ sel: i, peek: -1, run: true });
-    this.wait2 = setTimeout(() => { const v = this.screenEl; if (v && v.play) { const q = v.play(); if (q && q.catch) q.catch(() => {}); } }, 80);
+    this.wait2 = setTimeout(() => { const v = this.screenEl; if (v && v.play) { const q = v.play(); if (q && q.catch) q.catch(() => {}); } // The play button is gone now, so the keyboard moves to the video. In the list, it stays on the list.
+      const on = document.activeElement; if (v && !(on && on.closest('.reel'))) v.focus({ preventScroll: true }); }, 80);
   }
   componentWillUnmount() { removeEventListener('scroll', this.track); removeEventListener('resize', this.track); if (this.eye) this.eye.disconnect(); if (this.ac) this.ac.close(); clearInterval(this.humming); if (this.keys) window.removeEventListener('keydown', this.keys, true); clearTimeout(this.wait2); clearTimeout(this.wait3); clearInterval(this.timer); clearTimeout(this.wait); this.timers.forEach((t) => clearTimeout(t)); }
   focusPanel() {

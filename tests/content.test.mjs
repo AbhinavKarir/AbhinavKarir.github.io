@@ -3,8 +3,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, dirname, relative } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = new URL("..", import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL("..", import.meta.url)); // works on Windows too
 function listPages(dir = ROOT) {
   return readdirSync(dir).flatMap((n) => {
     const p = join(dir, n);
@@ -12,7 +13,7 @@ function listPages(dir = ROOT) {
     return statSync(p).isDirectory() ? listPages(p) : n.endsWith(".html") ? [p] : [];
   });
 }
-const pages = listPages().map((p) => ({ path: p, name: relative(ROOT, p), html: readFileSync(p, "utf8").replace(/<template[\s\S]*?<\/template>/g, "") })); // the template holds the unfilled page
+const pages = listPages().map((p) => ({ path: p, name: relative(ROOT, p).replaceAll("\\", "/"), html: readFileSync(p, "utf8").replace(/<template[\s\S]*?<\/template>/g, "") })); // the template holds the unfilled page
 const text = (h) => h.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>|<svg[\s\S]*?<\/svg>|<[^>]+>/g, " ");
 
 test("no page shows a phone number", () => {
@@ -57,6 +58,13 @@ test("the 100/100 is always credited to the proposal, not the final paper", () =
   for (const p of pages) for (const m of text(p.html).matchAll(/100\/100/g)) {
     const near = text(p.html).slice(Math.max(0, m.index - 60), m.index + 60);
     assert.match(near, /proposal/i, p.name);
+  }
+});
+test("every page with a menu lets keyboard users skip it", () => {
+  for (const n of ["index.html", "resume.html", "play/missing-laptops.html", "play/rescue-echo.html"]) {
+    const { html } = pages.find((p) => p.name === n);
+    assert.match(html, /<a class="skip" href="#main">/, n);
+    assert.match(html, /<main[^>]* id="main"/, n);
   }
 });
 test("the trailer never plays on its own", () => {

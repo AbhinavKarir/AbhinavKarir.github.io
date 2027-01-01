@@ -66,18 +66,18 @@ function drawBatch() {
     opts.append(b);
   }
 
-  const live = el("div", { "aria-live": "polite" });
+  const live = el("div"); // focus moves to the Next button, which reads the answer out
   if (picked !== undefined) {
     const last = state.index === state.lots.length - 1;
     live.append(el("div", { class: "fb" },
-      el("p", {}, el("strong", {}, picked === truth ? "Correct. " : `Not quite. The answer is \u201c${LABELS[truth]}\u201d. `), lot.why),
-      el("button", { class: "btn solid", id: "nextBtn", type: "button", onclick: () => update(next(state), isOver(next(state)) ? "endTitle" : null) },
+      el("p", { id: "why" }, el("strong", {}, picked === truth ? "Correct. " : `Not quite. The answer is \u201c${LABELS[truth]}\u201d. `), lot.why),
+      el("button", { class: "btn solid", id: "nextBtn", type: "button", "aria-describedby": "why", onclick: () => update(next(state), isOver(next(state)) ? "endTitle" : "batchNo") },
         last ? "See your result" : "Next batch")));
   }
 
   root.replaceChildren(trip(),
     el("div", { class: "intro" }, el("p", {}, "A bank retired these devices. Does the vendor\u2019s receipt match what was sent?"),
-      el("p", {}, el("strong", {}, `Batch ${state.index + 1} of ${state.lots.length}`))),
+      el("p", { id: "batchNo", tabindex: "-1" }, el("strong", {}, `Batch ${state.index + 1} of ${state.lots.length}`))),
     el("p", { class: "rule-line" }, "Expect one receipt, a weight within 5%, and a destruction certificate if the devices held data."),
     el("div", { class: "cards" }, sent, got),
     el("p", { class: "ask" }, "What do you see?"), opts, live);
@@ -90,7 +90,7 @@ function drawEnd() {
     el("p", {}, "The Dollars & Devices dashboard runs these checks and more on 360 batches, gives every problem an owner, and tracks how long it has been open."),
     el("div", { class: "row" },
       el("a", { class: "btn solid", href: "https://dollars-and-devices-abhinav.streamlit.app/" }, "Open the dashboard"),
-      el("button", { class: "btn", type: "button", onclick: () => update(newGame(LOTS)) }, "Play again"),
+      el("button", { class: "btn", type: "button", onclick: () => { was = 0; update(newGame(LOTS), "batchNo"); } }, "Play again"),
       el("a", { class: "btn", href: "../index.html" }, "Back to the site"))));
 }
 
