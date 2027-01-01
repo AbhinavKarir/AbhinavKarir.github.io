@@ -67,6 +67,11 @@ test("every page with a menu lets keyboard users skip it", () => {
     assert.match(html, /<main[^>]* id="main"/, n);
   }
 });
+test("the snowplow project has the same name everywhere", () => {
+  const home = pages.find((p) => p.name === "index.html").html + readFileSync(join(ROOT, "js/home.js"), "utf8");
+  assert.match(home, /The \$46,000 Snowplow/);
+  assert.doesNotMatch(home, /\bPlow\b/);
+});
 test("the trailer never plays on its own", () => {
   for (const p of pages) assert.ok(!/<video[^>]*autoplay/i.test(p.html), p.name);
 });
